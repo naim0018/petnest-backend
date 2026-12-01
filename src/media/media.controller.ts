@@ -56,7 +56,14 @@ const CATEGORY_UPLOAD_ROLES = new Set([
   'AUTHOR',
   'VET',
 ]);
-const MARKETPLACE_UPLOAD_ROLES = new Set(['ADMIN', 'SUPERADMIN']);
+const MARKETPLACE_UPLOAD_ROLES = new Set([
+  'USER',
+  'SELLER',
+  'AUTHOR',
+  'VET',
+  'ADMIN',
+  'SUPERADMIN',
+]);
 
 @ApiTags('media')
 @ApiBearerAuth()

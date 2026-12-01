@@ -137,6 +137,26 @@ export const MedicineDosageForm = {
 export type MedicineDosageForm = (typeof MedicineDosageForm)[keyof typeof MedicineDosageForm]
 
 
+export const StoreStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type StoreStatus = (typeof StoreStatus)[keyof typeof StoreStatus]
+
+
+export const OrderStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  SHIPPED: 'SHIPPED',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
 export const NotificationType = {
   NEW_INTEREST_GUIDE: 'NEW_INTEREST_GUIDE',
   ACCOUNT_SUSPENDED: 'ACCOUNT_SUSPENDED',

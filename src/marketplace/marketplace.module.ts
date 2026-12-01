@@ -12,6 +12,8 @@ import { MedicineController } from './medicine.controller';
 import { MedicineService } from './medicine.service';
 import { PetFoodController } from './pet-food.controller';
 import { PetFoodService } from './pet-food.service';
+import { StoresController } from './stores.controller';
+import { StoresService } from './stores.service';
 
 @Module({
   imports: [PrismaModule],
@@ -22,6 +24,7 @@ import { PetFoodService } from './pet-food.service';
     BooksController,
     MedicineController,
     MarketplaceController,
+    StoresController,
   ],
   providers: [
     LivePetsService,
@@ -30,6 +33,7 @@ import { PetFoodService } from './pet-food.service';
     BooksService,
     MedicineService,
     MarketplaceService,
+    StoresService,
   ],
   exports: [
     LivePetsService,
@@ -38,6 +42,7 @@ import { PetFoodService } from './pet-food.service';
     BooksService,
     MedicineService,
     MarketplaceService,
+    StoresService,
   ],
 })
 export class MarketplaceModule {}

@@ -409,6 +409,8 @@ export const ModelName = {
   PetAccessoryListing: 'PetAccessoryListing',
   PetBookListing: 'PetBookListing',
   PetMedicineListing: 'PetMedicineListing',
+  Store: 'Store',
+  StoreOrder: 'StoreOrder',
   Notification: 'Notification',
   NotificationRead: 'NotificationRead',
   PetSpecies: 'PetSpecies',
@@ -434,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "guideCategory" | "guide" | "mediaAsset" | "guideFaq" | "guideBookmark" | "guideLike" | "guideComment" | "livePetListing" | "petFoodListing" | "petAccessoryListing" | "petBookListing" | "petMedicineListing" | "notification" | "notificationRead" | "petSpecies" | "petBreed" | "systemSetting" | "user" | "profile" | "session" | "visitor" | "pageView"
+    modelProps: "guideCategory" | "guide" | "mediaAsset" | "guideFaq" | "guideBookmark" | "guideLike" | "guideComment" | "livePetListing" | "petFoodListing" | "petAccessoryListing" | "petBookListing" | "petMedicineListing" | "store" | "storeOrder" | "notification" | "notificationRead" | "petSpecies" | "petBreed" | "systemSetting" | "user" | "profile" | "session" | "visitor" | "pageView"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1323,6 +1325,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PetMedicineListingCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PetMedicineListingCountAggregateOutputType> | number
+        }
+      }
+    }
+    Store: {
+      payload: Prisma.$StorePayload<ExtArgs>
+      fields: Prisma.StoreFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StoreFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StoreFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>
+        }
+        findFirst: {
+          args: Prisma.StoreFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StoreFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>
+        }
+        findMany: {
+          args: Prisma.StoreFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>[]
+        }
+        create: {
+          args: Prisma.StoreCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>
+        }
+        createMany: {
+          args: Prisma.StoreCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StoreCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>[]
+        }
+        delete: {
+          args: Prisma.StoreDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>
+        }
+        update: {
+          args: Prisma.StoreUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>
+        }
+        deleteMany: {
+          args: Prisma.StoreDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StoreUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StoreUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>[]
+        }
+        upsert: {
+          args: Prisma.StoreUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorePayload>
+        }
+        aggregate: {
+          args: Prisma.StoreAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStore>
+        }
+        groupBy: {
+          args: Prisma.StoreGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StoreGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StoreCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StoreCountAggregateOutputType> | number
+        }
+      }
+    }
+    StoreOrder: {
+      payload: Prisma.$StoreOrderPayload<ExtArgs>
+      fields: Prisma.StoreOrderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StoreOrderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StoreOrderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>
+        }
+        findFirst: {
+          args: Prisma.StoreOrderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StoreOrderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>
+        }
+        findMany: {
+          args: Prisma.StoreOrderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>[]
+        }
+        create: {
+          args: Prisma.StoreOrderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>
+        }
+        createMany: {
+          args: Prisma.StoreOrderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StoreOrderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>[]
+        }
+        delete: {
+          args: Prisma.StoreOrderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>
+        }
+        update: {
+          args: Prisma.StoreOrderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>
+        }
+        deleteMany: {
+          args: Prisma.StoreOrderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StoreOrderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StoreOrderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>[]
+        }
+        upsert: {
+          args: Prisma.StoreOrderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreOrderPayload>
+        }
+        aggregate: {
+          args: Prisma.StoreOrderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStoreOrder>
+        }
+        groupBy: {
+          args: Prisma.StoreOrderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StoreOrderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StoreOrderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StoreOrderCountAggregateOutputType> | number
         }
       }
     }
@@ -2404,6 +2554,44 @@ export const PetMedicineListingScalarFieldEnum = {
 export type PetMedicineListingScalarFieldEnum = (typeof PetMedicineListingScalarFieldEnum)[keyof typeof PetMedicineListingScalarFieldEnum]
 
 
+export const StoreScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  phone: 'phone',
+  address: 'address',
+  logo: 'logo',
+  status: 'status',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StoreScalarFieldEnum = (typeof StoreScalarFieldEnum)[keyof typeof StoreScalarFieldEnum]
+
+
+export const StoreOrderScalarFieldEnum = {
+  id: 'id',
+  orderNumber: 'orderNumber',
+  storeId: 'storeId',
+  buyerId: 'buyerId',
+  buyerName: 'buyerName',
+  buyerPhone: 'buyerPhone',
+  itemTitle: 'itemTitle',
+  itemType: 'itemType',
+  quantity: 'quantity',
+  totalAmount: 'totalAmount',
+  status: 'status',
+  shippingAddress: 'shippingAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StoreOrderScalarFieldEnum = (typeof StoreOrderScalarFieldEnum)[keyof typeof StoreOrderScalarFieldEnum]
+
+
 export const NotificationScalarFieldEnum = {
   id: 'id',
   type: 'type',
@@ -2864,6 +3052,34 @@ export type ListEnumMedicineDosageFormFieldRefInput<$PrismaModel> = FieldRefInpu
 
 
 /**
+ * Reference to a field of type 'StoreStatus'
+ */
+export type EnumStoreStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StoreStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'StoreStatus[]'
+ */
+export type ListEnumStoreStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StoreStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderStatus'
+ */
+export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderStatus[]'
+ */
+export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'NotificationType'
  */
 export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType'>
@@ -3095,6 +3311,8 @@ export type GlobalOmitConfig = {
   petAccessoryListing?: Prisma.PetAccessoryListingOmit
   petBookListing?: Prisma.PetBookListingOmit
   petMedicineListing?: Prisma.PetMedicineListingOmit
+  store?: Prisma.StoreOmit
+  storeOrder?: Prisma.StoreOrderOmit
   notification?: Prisma.NotificationOmit
   notificationRead?: Prisma.NotificationReadOmit
   petSpecies?: Prisma.PetSpeciesOmit

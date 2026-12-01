@@ -100,6 +100,16 @@ export type PetBookListing = Prisma.PetBookListingModel
  */
 export type PetMedicineListing = Prisma.PetMedicineListingModel
 /**
+ * Model Store
+ * 
+ */
+export type Store = Prisma.StoreModel
+/**
+ * Model StoreOrder
+ * 
+ */
+export type StoreOrder = Prisma.StoreOrderModel
+/**
  * Model Notification
  * 
  */

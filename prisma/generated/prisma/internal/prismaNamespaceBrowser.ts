@@ -63,6 +63,8 @@ export const ModelName = {
   PetAccessoryListing: 'PetAccessoryListing',
   PetBookListing: 'PetBookListing',
   PetMedicineListing: 'PetMedicineListing',
+  Store: 'Store',
+  StoreOrder: 'StoreOrder',
   Notification: 'Notification',
   NotificationRead: 'NotificationRead',
   PetSpecies: 'PetSpecies',
@@ -388,6 +390,44 @@ export const PetMedicineListingScalarFieldEnum = {
 } as const
 
 export type PetMedicineListingScalarFieldEnum = (typeof PetMedicineListingScalarFieldEnum)[keyof typeof PetMedicineListingScalarFieldEnum]
+
+
+export const StoreScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  phone: 'phone',
+  address: 'address',
+  logo: 'logo',
+  status: 'status',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StoreScalarFieldEnum = (typeof StoreScalarFieldEnum)[keyof typeof StoreScalarFieldEnum]
+
+
+export const StoreOrderScalarFieldEnum = {
+  id: 'id',
+  orderNumber: 'orderNumber',
+  storeId: 'storeId',
+  buyerId: 'buyerId',
+  buyerName: 'buyerName',
+  buyerPhone: 'buyerPhone',
+  itemTitle: 'itemTitle',
+  itemType: 'itemType',
+  quantity: 'quantity',
+  totalAmount: 'totalAmount',
+  status: 'status',
+  shippingAddress: 'shippingAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StoreOrderScalarFieldEnum = (typeof StoreOrderScalarFieldEnum)[keyof typeof StoreOrderScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {

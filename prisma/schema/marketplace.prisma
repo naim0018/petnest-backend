@@ -307,3 +307,64 @@ model PetMedicineListing {
   @@index([prescriptionRequired])
   @@index([status])
 }
+
+
+// ==========================================
+// 6. USER STORES & STORE ORDERS
+// ==========================================
+
+enum StoreStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model Store {
+  id              String       @id @default(cuid())
+  userId          String       @unique
+  name            String
+  slug            String       @unique
+  description     String       @db.Text
+  phone           String
+  address         String
+  logo            String?
+  status          StoreStatus  @default(PENDING)
+  rejectionReason String?
+
+  orders          StoreOrder[]
+
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([status])
+}
+
+model StoreOrder {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  storeId         String
+  store           Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  buyerId         String?
+  buyerName       String
+  buyerPhone      String
+  itemTitle       String
+  itemType        String
+  quantity        Int         @default(1)
+  totalAmount     Decimal     @db.Decimal(10, 2)
+  status          OrderStatus @default(PENDING)
+  shippingAddress String
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([storeId])
+  @@index([status])
+}
