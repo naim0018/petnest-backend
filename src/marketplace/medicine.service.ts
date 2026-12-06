@@ -2,19 +2,22 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateMedicineDto, UpdateMedicineDto } from './dto/medicine.dto';
 import { ListingQueryDto } from './dto/listing-query.dto';
-import { isStaffRole, normalizeMediaPayload, sanitizeListingForViewer, slugifyListing } from './marketplace.util';
+import { isStaffRole, normalizeMediaPayload, resolveCreateListingContext, sanitizeListingForViewer, slugifyListing } from './marketplace.util';
 
 @Injectable()
 export class MedicineService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(dto: CreateMedicineDto, adminUserId?: string) {
+  async create(dto: CreateMedicineDto, user?: any) {
+    const ctx = await resolveCreateListingContext(this.prisma, user, dto.status, dto.storeName);
     const slug = slugifyListing(dto.title);
     return this.prisma.petMedicineListing.create({
       data: {
         ...normalizeMediaPayload(dto),
         slug,
-        createdById: adminUserId ?? null,
+        status: ctx.status,
+        ...(ctx.storeName ? { storeName: ctx.storeName } : {}),
+        createdById: ctx.createdById ?? null,
       } as any,
     });
   }

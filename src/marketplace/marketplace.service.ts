@@ -140,6 +140,7 @@ export class MarketplaceService {
   async getAdminListings(params: {
     domain?: string;
     search?: string;
+    status?: string;
     page?: number;
     limit?: number;
   }) {
@@ -147,15 +148,19 @@ export class MarketplaceService {
     const safeLimit = Math.min(100, Math.max(1, Number(params.limit) || 10));
     const domain = (params.domain || 'ALL').toUpperCase();
     const search = params.search?.trim();
+    const status = params.status?.trim().toUpperCase();
 
-    const searchFilter = search
-      ? {
-          OR: [
-            { title: { contains: search, mode: 'insensitive' as const } },
-            { storeName: { contains: search, mode: 'insensitive' as const } },
-          ],
-        }
-      : {};
+    const searchFilter = {
+      ...(status ? { status: status as any } : {}),
+      ...(search
+        ? {
+            OR: [
+              { title: { contains: search, mode: 'insensitive' as const } },
+              { storeName: { contains: search, mode: 'insensitive' as const } },
+            ],
+          }
+        : {}),
+    };
 
     const commonSelect = {
       id: true,

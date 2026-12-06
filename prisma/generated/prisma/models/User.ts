@@ -283,6 +283,8 @@ export type UserWhereInput = {
   uploadedMedia?: Prisma.MediaAssetListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   notificationReads?: Prisma.NotificationReadListRelationFilter
+  supportTickets?: Prisma.SupportTicketListRelationFilter
+  supportMessages?: Prisma.SupportMessageListRelationFilter
   createdLivePets?: Prisma.LivePetListingListRelationFilter
   createdPetFoods?: Prisma.PetFoodListingListRelationFilter
   createdPetAccessories?: Prisma.PetAccessoryListingListRelationFilter
@@ -320,6 +322,8 @@ export type UserOrderByWithRelationInput = {
   uploadedMedia?: Prisma.MediaAssetOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   notificationReads?: Prisma.NotificationReadOrderByRelationAggregateInput
+  supportTickets?: Prisma.SupportTicketOrderByRelationAggregateInput
+  supportMessages?: Prisma.SupportMessageOrderByRelationAggregateInput
   createdLivePets?: Prisma.LivePetListingOrderByRelationAggregateInput
   createdPetFoods?: Prisma.PetFoodListingOrderByRelationAggregateInput
   createdPetAccessories?: Prisma.PetAccessoryListingOrderByRelationAggregateInput
@@ -360,6 +364,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   uploadedMedia?: Prisma.MediaAssetListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   notificationReads?: Prisma.NotificationReadListRelationFilter
+  supportTickets?: Prisma.SupportTicketListRelationFilter
+  supportMessages?: Prisma.SupportMessageListRelationFilter
   createdLivePets?: Prisma.LivePetListingListRelationFilter
   createdPetFoods?: Prisma.PetFoodListingListRelationFilter
   createdPetAccessories?: Prisma.PetAccessoryListingListRelationFilter
@@ -439,6 +445,8 @@ export type UserCreateInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -474,6 +482,8 @@ export type UserUncheckedCreateInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -509,6 +519,8 @@ export type UserUpdateInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -544,6 +556,8 @@ export type UserUncheckedUpdateInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -965,6 +979,34 @@ export type UserUncheckedUpdateManyWithoutInterestedBreedNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
+export type UserCreateNestedOneWithoutSupportTicketsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSupportTicketsInput, Prisma.UserUncheckedCreateWithoutSupportTicketsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSupportTicketsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSupportTicketsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSupportTicketsInput, Prisma.UserUncheckedCreateWithoutSupportTicketsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSupportTicketsInput
+  upsert?: Prisma.UserUpsertWithoutSupportTicketsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSupportTicketsInput, Prisma.UserUpdateWithoutSupportTicketsInput>, Prisma.UserUncheckedUpdateWithoutSupportTicketsInput>
+}
+
+export type UserCreateNestedOneWithoutSupportMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSupportMessagesInput, Prisma.UserUncheckedCreateWithoutSupportMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSupportMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSupportMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSupportMessagesInput, Prisma.UserUncheckedCreateWithoutSupportMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSupportMessagesInput
+  upsert?: Prisma.UserUpsertWithoutSupportMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSupportMessagesInput, Prisma.UserUpdateWithoutSupportMessagesInput>, Prisma.UserUncheckedUpdateWithoutSupportMessagesInput>
+}
+
 export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
@@ -1040,6 +1082,8 @@ export type UserCreateWithoutAuthoredGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -1074,6 +1118,8 @@ export type UserUncheckedCreateWithoutAuthoredGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1113,6 +1159,8 @@ export type UserCreateWithoutReviewedGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -1147,6 +1195,8 @@ export type UserUncheckedCreateWithoutReviewedGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1197,6 +1247,8 @@ export type UserUpdateWithoutAuthoredGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -1231,6 +1283,8 @@ export type UserUncheckedUpdateWithoutAuthoredGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1276,6 +1330,8 @@ export type UserUpdateWithoutReviewedGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -1310,6 +1366,8 @@ export type UserUncheckedUpdateWithoutReviewedGuidesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1344,6 +1402,8 @@ export type UserCreateWithoutUploadedMediaInput = {
   guideComments?: Prisma.GuideCommentCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -1378,6 +1438,8 @@ export type UserUncheckedCreateWithoutUploadedMediaInput = {
   guideComments?: Prisma.GuideCommentUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1428,6 +1490,8 @@ export type UserUpdateWithoutUploadedMediaInput = {
   guideComments?: Prisma.GuideCommentUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -1462,6 +1526,8 @@ export type UserUncheckedUpdateWithoutUploadedMediaInput = {
   guideComments?: Prisma.GuideCommentUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1496,6 +1562,8 @@ export type UserCreateWithoutGuideBookmarksInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -1530,6 +1598,8 @@ export type UserUncheckedCreateWithoutGuideBookmarksInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1580,6 +1650,8 @@ export type UserUpdateWithoutGuideBookmarksInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -1614,6 +1686,8 @@ export type UserUncheckedUpdateWithoutGuideBookmarksInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1648,6 +1722,8 @@ export type UserCreateWithoutGuideLikesInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -1682,6 +1758,8 @@ export type UserUncheckedCreateWithoutGuideLikesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1732,6 +1810,8 @@ export type UserUpdateWithoutGuideLikesInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -1766,6 +1846,8 @@ export type UserUncheckedUpdateWithoutGuideLikesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1800,6 +1882,8 @@ export type UserCreateWithoutGuideCommentsInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -1834,6 +1918,8 @@ export type UserUncheckedCreateWithoutGuideCommentsInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1884,6 +1970,8 @@ export type UserUpdateWithoutGuideCommentsInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -1918,6 +2006,8 @@ export type UserUncheckedUpdateWithoutGuideCommentsInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1953,6 +2043,8 @@ export type UserCreateWithoutCreatedLivePetsInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
   createdPetBooks?: Prisma.PetBookListingCreateNestedManyWithoutCreatedByInput
@@ -1987,6 +2079,8 @@ export type UserUncheckedCreateWithoutCreatedLivePetsInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetBooks?: Prisma.PetBookListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2037,6 +2131,8 @@ export type UserUpdateWithoutCreatedLivePetsInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
   createdPetBooks?: Prisma.PetBookListingUpdateManyWithoutCreatedByNestedInput
@@ -2071,6 +2167,8 @@ export type UserUncheckedUpdateWithoutCreatedLivePetsInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetBooks?: Prisma.PetBookListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2105,6 +2203,8 @@ export type UserCreateWithoutCreatedPetFoodsInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
   createdPetBooks?: Prisma.PetBookListingCreateNestedManyWithoutCreatedByInput
@@ -2139,6 +2239,8 @@ export type UserUncheckedCreateWithoutCreatedPetFoodsInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetBooks?: Prisma.PetBookListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2189,6 +2291,8 @@ export type UserUpdateWithoutCreatedPetFoodsInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
   createdPetBooks?: Prisma.PetBookListingUpdateManyWithoutCreatedByNestedInput
@@ -2223,6 +2327,8 @@ export type UserUncheckedUpdateWithoutCreatedPetFoodsInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetBooks?: Prisma.PetBookListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2257,6 +2363,8 @@ export type UserCreateWithoutCreatedPetAccessoriesInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetBooks?: Prisma.PetBookListingCreateNestedManyWithoutCreatedByInput
@@ -2291,6 +2399,8 @@ export type UserUncheckedCreateWithoutCreatedPetAccessoriesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetBooks?: Prisma.PetBookListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2341,6 +2451,8 @@ export type UserUpdateWithoutCreatedPetAccessoriesInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetBooks?: Prisma.PetBookListingUpdateManyWithoutCreatedByNestedInput
@@ -2375,6 +2487,8 @@ export type UserUncheckedUpdateWithoutCreatedPetAccessoriesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetBooks?: Prisma.PetBookListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2409,6 +2523,8 @@ export type UserCreateWithoutCreatedPetBooksInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -2443,6 +2559,8 @@ export type UserUncheckedCreateWithoutCreatedPetBooksInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2493,6 +2611,8 @@ export type UserUpdateWithoutCreatedPetBooksInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -2527,6 +2647,8 @@ export type UserUncheckedUpdateWithoutCreatedPetBooksInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2561,6 +2683,8 @@ export type UserCreateWithoutCreatedPetMedicinesInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -2595,6 +2719,8 @@ export type UserUncheckedCreateWithoutCreatedPetMedicinesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2645,6 +2771,8 @@ export type UserUpdateWithoutCreatedPetMedicinesInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -2679,6 +2807,8 @@ export type UserUncheckedUpdateWithoutCreatedPetMedicinesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2712,6 +2842,8 @@ export type UserCreateWithoutNotificationsInput = {
   guideComments?: Prisma.GuideCommentCreateNestedManyWithoutUserInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -2746,6 +2878,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   guideComments?: Prisma.GuideCommentUncheckedCreateNestedManyWithoutUserInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2796,6 +2930,8 @@ export type UserUpdateWithoutNotificationsInput = {
   guideComments?: Prisma.GuideCommentUpdateManyWithoutUserNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -2830,6 +2966,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   guideComments?: Prisma.GuideCommentUncheckedUpdateManyWithoutUserNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2864,6 +3002,8 @@ export type UserCreateWithoutNotificationReadsInput = {
   guideComments?: Prisma.GuideCommentCreateNestedManyWithoutUserInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -2898,6 +3038,8 @@ export type UserUncheckedCreateWithoutNotificationReadsInput = {
   guideComments?: Prisma.GuideCommentUncheckedCreateNestedManyWithoutUserInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2948,6 +3090,8 @@ export type UserUpdateWithoutNotificationReadsInput = {
   guideComments?: Prisma.GuideCommentUpdateManyWithoutUserNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -2982,6 +3126,8 @@ export type UserUncheckedUpdateWithoutNotificationReadsInput = {
   guideComments?: Prisma.GuideCommentUncheckedUpdateManyWithoutUserNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3016,6 +3162,8 @@ export type UserCreateWithoutInterestedSpeciesInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -3050,6 +3198,8 @@ export type UserUncheckedCreateWithoutInterestedSpeciesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3132,6 +3282,8 @@ export type UserCreateWithoutInterestedBreedInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -3166,6 +3318,8 @@ export type UserUncheckedCreateWithoutInterestedBreedInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3199,6 +3353,326 @@ export type UserUpdateManyWithWhereWithoutInterestedBreedInput = {
   data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutInterestedBreedInput>
 }
 
+export type UserCreateWithoutSupportTicketsInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isBanned?: boolean
+  bannedAt?: Date | string | null
+  bannedReason?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  interestedSpecies?: Prisma.PetSpeciesCreateNestedOneWithoutUsersInput
+  interestedBreed?: Prisma.PetBreedCreateNestedOneWithoutUsersInput
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  session?: Prisma.SessionCreateNestedManyWithoutUserInput
+  visitor?: Prisma.VisitorCreateNestedOneWithoutUserInput
+  authoredGuides?: Prisma.GuideCreateNestedManyWithoutAuthorInput
+  reviewedGuides?: Prisma.GuideCreateNestedManyWithoutReviewerInput
+  guideBookmarks?: Prisma.GuideBookmarkCreateNestedManyWithoutUserInput
+  guideLikes?: Prisma.GuideLikeCreateNestedManyWithoutUserInput
+  guideComments?: Prisma.GuideCommentCreateNestedManyWithoutUserInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
+  createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
+  createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
+  createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
+  createdPetBooks?: Prisma.PetBookListingCreateNestedManyWithoutCreatedByInput
+  createdPetMedicines?: Prisma.PetMedicineListingCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutSupportTicketsInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isBanned?: boolean
+  bannedAt?: Date | string | null
+  bannedReason?: string | null
+  interestedSpeciesId?: string | null
+  interestedBreedId?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  visitor?: Prisma.VisitorUncheckedCreateNestedOneWithoutUserInput
+  authoredGuides?: Prisma.GuideUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedGuides?: Prisma.GuideUncheckedCreateNestedManyWithoutReviewerInput
+  guideBookmarks?: Prisma.GuideBookmarkUncheckedCreateNestedManyWithoutUserInput
+  guideLikes?: Prisma.GuideLikeUncheckedCreateNestedManyWithoutUserInput
+  guideComments?: Prisma.GuideCommentUncheckedCreateNestedManyWithoutUserInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
+  createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetBooks?: Prisma.PetBookListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetMedicines?: Prisma.PetMedicineListingUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutSupportTicketsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSupportTicketsInput, Prisma.UserUncheckedCreateWithoutSupportTicketsInput>
+}
+
+export type UserUpsertWithoutSupportTicketsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSupportTicketsInput, Prisma.UserUncheckedUpdateWithoutSupportTicketsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSupportTicketsInput, Prisma.UserUncheckedCreateWithoutSupportTicketsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSupportTicketsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSupportTicketsInput, Prisma.UserUncheckedUpdateWithoutSupportTicketsInput>
+}
+
+export type UserUpdateWithoutSupportTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isBanned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bannedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  interestedSpecies?: Prisma.PetSpeciesUpdateOneWithoutUsersNestedInput
+  interestedBreed?: Prisma.PetBreedUpdateOneWithoutUsersNestedInput
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  visitor?: Prisma.VisitorUpdateOneWithoutUserNestedInput
+  authoredGuides?: Prisma.GuideUpdateManyWithoutAuthorNestedInput
+  reviewedGuides?: Prisma.GuideUpdateManyWithoutReviewerNestedInput
+  guideBookmarks?: Prisma.GuideBookmarkUpdateManyWithoutUserNestedInput
+  guideLikes?: Prisma.GuideLikeUpdateManyWithoutUserNestedInput
+  guideComments?: Prisma.GuideCommentUpdateManyWithoutUserNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
+  createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
+  createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
+  createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
+  createdPetBooks?: Prisma.PetBookListingUpdateManyWithoutCreatedByNestedInput
+  createdPetMedicines?: Prisma.PetMedicineListingUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSupportTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isBanned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bannedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  visitor?: Prisma.VisitorUncheckedUpdateOneWithoutUserNestedInput
+  authoredGuides?: Prisma.GuideUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedGuides?: Prisma.GuideUncheckedUpdateManyWithoutReviewerNestedInput
+  guideBookmarks?: Prisma.GuideBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  guideLikes?: Prisma.GuideLikeUncheckedUpdateManyWithoutUserNestedInput
+  guideComments?: Prisma.GuideCommentUncheckedUpdateManyWithoutUserNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
+  createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetBooks?: Prisma.PetBookListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetMedicines?: Prisma.PetMedicineListingUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutSupportMessagesInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isBanned?: boolean
+  bannedAt?: Date | string | null
+  bannedReason?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  interestedSpecies?: Prisma.PetSpeciesCreateNestedOneWithoutUsersInput
+  interestedBreed?: Prisma.PetBreedCreateNestedOneWithoutUsersInput
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  session?: Prisma.SessionCreateNestedManyWithoutUserInput
+  visitor?: Prisma.VisitorCreateNestedOneWithoutUserInput
+  authoredGuides?: Prisma.GuideCreateNestedManyWithoutAuthorInput
+  reviewedGuides?: Prisma.GuideCreateNestedManyWithoutReviewerInput
+  guideBookmarks?: Prisma.GuideBookmarkCreateNestedManyWithoutUserInput
+  guideLikes?: Prisma.GuideLikeCreateNestedManyWithoutUserInput
+  guideComments?: Prisma.GuideCommentCreateNestedManyWithoutUserInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
+  createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
+  createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
+  createdPetBooks?: Prisma.PetBookListingCreateNestedManyWithoutCreatedByInput
+  createdPetMedicines?: Prisma.PetMedicineListingCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutSupportMessagesInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isBanned?: boolean
+  bannedAt?: Date | string | null
+  bannedReason?: string | null
+  interestedSpeciesId?: string | null
+  interestedBreedId?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  visitor?: Prisma.VisitorUncheckedCreateNestedOneWithoutUserInput
+  authoredGuides?: Prisma.GuideUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedGuides?: Prisma.GuideUncheckedCreateNestedManyWithoutReviewerInput
+  guideBookmarks?: Prisma.GuideBookmarkUncheckedCreateNestedManyWithoutUserInput
+  guideLikes?: Prisma.GuideLikeUncheckedCreateNestedManyWithoutUserInput
+  guideComments?: Prisma.GuideCommentUncheckedCreateNestedManyWithoutUserInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetBooks?: Prisma.PetBookListingUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPetMedicines?: Prisma.PetMedicineListingUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutSupportMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSupportMessagesInput, Prisma.UserUncheckedCreateWithoutSupportMessagesInput>
+}
+
+export type UserUpsertWithoutSupportMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSupportMessagesInput, Prisma.UserUncheckedUpdateWithoutSupportMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSupportMessagesInput, Prisma.UserUncheckedCreateWithoutSupportMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSupportMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSupportMessagesInput, Prisma.UserUncheckedUpdateWithoutSupportMessagesInput>
+}
+
+export type UserUpdateWithoutSupportMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isBanned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bannedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  interestedSpecies?: Prisma.PetSpeciesUpdateOneWithoutUsersNestedInput
+  interestedBreed?: Prisma.PetBreedUpdateOneWithoutUsersNestedInput
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  visitor?: Prisma.VisitorUpdateOneWithoutUserNestedInput
+  authoredGuides?: Prisma.GuideUpdateManyWithoutAuthorNestedInput
+  reviewedGuides?: Prisma.GuideUpdateManyWithoutReviewerNestedInput
+  guideBookmarks?: Prisma.GuideBookmarkUpdateManyWithoutUserNestedInput
+  guideLikes?: Prisma.GuideLikeUpdateManyWithoutUserNestedInput
+  guideComments?: Prisma.GuideCommentUpdateManyWithoutUserNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
+  createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
+  createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
+  createdPetBooks?: Prisma.PetBookListingUpdateManyWithoutCreatedByNestedInput
+  createdPetMedicines?: Prisma.PetMedicineListingUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSupportMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isBanned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bannedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  visitor?: Prisma.VisitorUncheckedUpdateOneWithoutUserNestedInput
+  authoredGuides?: Prisma.GuideUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedGuides?: Prisma.GuideUncheckedUpdateManyWithoutReviewerNestedInput
+  guideBookmarks?: Prisma.GuideBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  guideLikes?: Prisma.GuideLikeUncheckedUpdateManyWithoutUserNestedInput
+  guideComments?: Prisma.GuideCommentUncheckedUpdateManyWithoutUserNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetBooks?: Prisma.PetBookListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPetMedicines?: Prisma.PetMedicineListingUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
 export type UserCreateWithoutProfileInput = {
   id?: string
   name: string
@@ -3226,6 +3700,8 @@ export type UserCreateWithoutProfileInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -3260,6 +3736,8 @@ export type UserUncheckedCreateWithoutProfileInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3310,6 +3788,8 @@ export type UserUpdateWithoutProfileInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -3344,6 +3824,8 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3378,6 +3860,8 @@ export type UserCreateWithoutSessionInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -3412,6 +3896,8 @@ export type UserUncheckedCreateWithoutSessionInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3462,6 +3948,8 @@ export type UserUpdateWithoutSessionInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -3496,6 +3984,8 @@ export type UserUncheckedUpdateWithoutSessionInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3530,6 +4020,8 @@ export type UserCreateWithoutVisitorInput = {
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingCreateNestedManyWithoutCreatedByInput
@@ -3564,6 +4056,8 @@ export type UserUncheckedCreateWithoutVisitorInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  supportMessages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderInput
   createdLivePets?: Prisma.LivePetListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedCreateNestedManyWithoutCreatedByInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3614,6 +4108,8 @@ export type UserUpdateWithoutVisitorInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -3648,6 +4144,8 @@ export type UserUncheckedUpdateWithoutVisitorInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3700,6 +4198,8 @@ export type UserUpdateWithoutInterestedSpeciesInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -3734,6 +4234,8 @@ export type UserUncheckedUpdateWithoutInterestedSpeciesInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3804,6 +4306,8 @@ export type UserUpdateWithoutInterestedBreedInput = {
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUpdateManyWithoutCreatedByNestedInput
@@ -3838,6 +4342,8 @@ export type UserUncheckedUpdateWithoutInterestedBreedInput = {
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  supportMessages?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderNestedInput
   createdLivePets?: Prisma.LivePetListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetFoods?: Prisma.PetFoodListingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPetAccessories?: Prisma.PetAccessoryListingUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3878,6 +4384,8 @@ export type UserCountOutputType = {
   uploadedMedia: number
   notifications: number
   notificationReads: number
+  supportTickets: number
+  supportMessages: number
   createdLivePets: number
   createdPetFoods: number
   createdPetAccessories: number
@@ -3895,6 +4403,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   uploadedMedia?: boolean | UserCountOutputTypeCountUploadedMediaArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   notificationReads?: boolean | UserCountOutputTypeCountNotificationReadsArgs
+  supportTickets?: boolean | UserCountOutputTypeCountSupportTicketsArgs
+  supportMessages?: boolean | UserCountOutputTypeCountSupportMessagesArgs
   createdLivePets?: boolean | UserCountOutputTypeCountCreatedLivePetsArgs
   createdPetFoods?: boolean | UserCountOutputTypeCountCreatedPetFoodsArgs
   createdPetAccessories?: boolean | UserCountOutputTypeCountCreatedPetAccessoriesArgs
@@ -3978,6 +4488,20 @@ export type UserCountOutputTypeCountNotificationReadsArgs<ExtArgs extends runtim
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountSupportTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupportTicketWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSupportMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupportMessageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountCreatedLivePetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LivePetListingWhereInput
 }
@@ -4041,6 +4565,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   uploadedMedia?: boolean | Prisma.User$uploadedMediaArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   notificationReads?: boolean | Prisma.User$notificationReadsArgs<ExtArgs>
+  supportTickets?: boolean | Prisma.User$supportTicketsArgs<ExtArgs>
+  supportMessages?: boolean | Prisma.User$supportMessagesArgs<ExtArgs>
   createdLivePets?: boolean | Prisma.User$createdLivePetsArgs<ExtArgs>
   createdPetFoods?: boolean | Prisma.User$createdPetFoodsArgs<ExtArgs>
   createdPetAccessories?: boolean | Prisma.User$createdPetAccessoriesArgs<ExtArgs>
@@ -4125,6 +4651,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   uploadedMedia?: boolean | Prisma.User$uploadedMediaArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   notificationReads?: boolean | Prisma.User$notificationReadsArgs<ExtArgs>
+  supportTickets?: boolean | Prisma.User$supportTicketsArgs<ExtArgs>
+  supportMessages?: boolean | Prisma.User$supportMessagesArgs<ExtArgs>
   createdLivePets?: boolean | Prisma.User$createdLivePetsArgs<ExtArgs>
   createdPetFoods?: boolean | Prisma.User$createdPetFoodsArgs<ExtArgs>
   createdPetAccessories?: boolean | Prisma.User$createdPetAccessoriesArgs<ExtArgs>
@@ -4157,6 +4685,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     uploadedMedia: Prisma.$MediaAssetPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     notificationReads: Prisma.$NotificationReadPayload<ExtArgs>[]
+    supportTickets: Prisma.$SupportTicketPayload<ExtArgs>[]
+    supportMessages: Prisma.$SupportMessagePayload<ExtArgs>[]
     createdLivePets: Prisma.$LivePetListingPayload<ExtArgs>[]
     createdPetFoods: Prisma.$PetFoodListingPayload<ExtArgs>[]
     createdPetAccessories: Prisma.$PetAccessoryListingPayload<ExtArgs>[]
@@ -4587,6 +5117,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   uploadedMedia<T extends Prisma.User$uploadedMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedMediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationReads<T extends Prisma.User$notificationReadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationReadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationReadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supportTickets<T extends Prisma.User$supportTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$supportTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupportTicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supportMessages<T extends Prisma.User$supportMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$supportMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupportMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdLivePets<T extends Prisma.User$createdLivePetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdLivePetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LivePetListingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdPetFoods<T extends Prisma.User$createdPetFoodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPetFoodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PetFoodListingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdPetAccessories<T extends Prisma.User$createdPetAccessoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPetAccessoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PetAccessoryListingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5327,6 +5859,54 @@ export type User$notificationReadsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.NotificationReadScalarFieldEnum | Prisma.NotificationReadScalarFieldEnum[]
+}
+
+/**
+ * User.supportTickets
+ */
+export type User$supportTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupportTicket
+   */
+  select?: Prisma.SupportTicketSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupportTicket
+   */
+  omit?: Prisma.SupportTicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportTicketInclude<ExtArgs> | null
+  where?: Prisma.SupportTicketWhereInput
+  orderBy?: Prisma.SupportTicketOrderByWithRelationInput | Prisma.SupportTicketOrderByWithRelationInput[]
+  cursor?: Prisma.SupportTicketWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupportTicketScalarFieldEnum | Prisma.SupportTicketScalarFieldEnum[]
+}
+
+/**
+ * User.supportMessages
+ */
+export type User$supportMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupportMessage
+   */
+  select?: Prisma.SupportMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupportMessage
+   */
+  omit?: Prisma.SupportMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportMessageInclude<ExtArgs> | null
+  where?: Prisma.SupportMessageWhereInput
+  orderBy?: Prisma.SupportMessageOrderByWithRelationInput | Prisma.SupportMessageOrderByWithRelationInput[]
+  cursor?: Prisma.SupportMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupportMessageScalarFieldEnum | Prisma.SupportMessageScalarFieldEnum[]
 }
 
 /**

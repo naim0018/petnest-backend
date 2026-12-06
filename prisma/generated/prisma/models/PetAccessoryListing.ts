@@ -58,6 +58,7 @@ export type PetAccessoryListingMinAggregateOutputType = {
   material: string | null
   color: string | null
   sizeOption: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -86,6 +87,7 @@ export type PetAccessoryListingMaxAggregateOutputType = {
   material: string | null
   color: string | null
   sizeOption: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -114,10 +116,12 @@ export type PetAccessoryListingCountAggregateOutputType = {
   material: number
   color: number
   sizeOption: number
+  targetBreedId: number
   thumbnailImage: number
   coverImage: number
   galleryImages: number
   videoUrls: number
+  tags: number
   description: number
   isFeatured: number
   storeName: number
@@ -160,6 +164,7 @@ export type PetAccessoryListingMinAggregateInputType = {
   material?: true
   color?: true
   sizeOption?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -188,6 +193,7 @@ export type PetAccessoryListingMaxAggregateInputType = {
   material?: true
   color?: true
   sizeOption?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -216,10 +222,12 @@ export type PetAccessoryListingCountAggregateInputType = {
   material?: true
   color?: true
   sizeOption?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   galleryImages?: true
   videoUrls?: true
+  tags?: true
   description?: true
   isFeatured?: true
   storeName?: true
@@ -333,10 +341,12 @@ export type PetAccessoryListingGroupByOutputType = {
   material: string | null
   color: string | null
   sizeOption: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string
   galleryImages: string[]
   videoUrls: string[]
+  tags: string[]
   description: string
   isFeatured: boolean
   storeName: string
@@ -386,10 +396,12 @@ export type PetAccessoryListingWhereInput = {
   material?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   color?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   sizeOption?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetAccessoryListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetAccessoryListing">
+  tags?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   description?: Prisma.StringFilter<"PetAccessoryListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetAccessoryListing"> | boolean
   storeName?: Prisma.StringFilter<"PetAccessoryListing"> | string
@@ -418,10 +430,12 @@ export type PetAccessoryListingOrderByWithRelationInput = {
   material?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   sizeOption?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -453,10 +467,12 @@ export type PetAccessoryListingWhereUniqueInput = Prisma.AtLeast<{
   material?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   color?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   sizeOption?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetAccessoryListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetAccessoryListing">
+  tags?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   description?: Prisma.StringFilter<"PetAccessoryListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetAccessoryListing"> | boolean
   storeName?: Prisma.StringFilter<"PetAccessoryListing"> | string
@@ -485,10 +501,12 @@ export type PetAccessoryListingOrderByWithAggregationInput = {
   material?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   sizeOption?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -523,10 +541,12 @@ export type PetAccessoryListingScalarWhereWithAggregatesInput = {
   material?: Prisma.StringNullableWithAggregatesFilter<"PetAccessoryListing"> | string | null
   color?: Prisma.StringNullableWithAggregatesFilter<"PetAccessoryListing"> | string | null
   sizeOption?: Prisma.StringNullableWithAggregatesFilter<"PetAccessoryListing"> | string | null
+  targetBreedId?: Prisma.StringNullableWithAggregatesFilter<"PetAccessoryListing"> | string | null
   thumbnailImage?: Prisma.StringNullableWithAggregatesFilter<"PetAccessoryListing"> | string | null
   coverImage?: Prisma.StringWithAggregatesFilter<"PetAccessoryListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetAccessoryListing">
+  tags?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   description?: Prisma.StringWithAggregatesFilter<"PetAccessoryListing"> | string
   isFeatured?: Prisma.BoolWithAggregatesFilter<"PetAccessoryListing"> | boolean
   storeName?: Prisma.StringWithAggregatesFilter<"PetAccessoryListing"> | string
@@ -552,10 +572,12 @@ export type PetAccessoryListingCreateInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -583,10 +605,12 @@ export type PetAccessoryListingUncheckedCreateInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -612,10 +636,12 @@ export type PetAccessoryListingUpdateInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -643,10 +669,12 @@ export type PetAccessoryListingUncheckedUpdateInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -673,10 +701,12 @@ export type PetAccessoryListingCreateManyInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -702,10 +732,12 @@ export type PetAccessoryListingUpdateManyMutationInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -731,10 +763,12 @@ export type PetAccessoryListingUncheckedUpdateManyInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -761,10 +795,12 @@ export type PetAccessoryListingCountOrderByAggregateInput = {
   material?: Prisma.SortOrder
   color?: Prisma.SortOrder
   sizeOption?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -798,6 +834,7 @@ export type PetAccessoryListingMaxOrderByAggregateInput = {
   material?: Prisma.SortOrder
   color?: Prisma.SortOrder
   sizeOption?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -826,6 +863,7 @@ export type PetAccessoryListingMinOrderByAggregateInput = {
   material?: Prisma.SortOrder
   color?: Prisma.SortOrder
   sizeOption?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -861,6 +899,10 @@ export type PetAccessoryListingCreatevideoUrlsInput = {
   set: string[]
 }
 
+export type PetAccessoryListingCreatetagsInput = {
+  set: string[]
+}
+
 export type EnumAccessoryCategoryFieldUpdateOperationsInput = {
   set?: $Enums.AccessoryCategory
 }
@@ -871,6 +913,11 @@ export type PetAccessoryListingUpdategalleryImagesInput = {
 }
 
 export type PetAccessoryListingUpdatevideoUrlsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type PetAccessoryListingUpdatetagsInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -976,10 +1023,12 @@ export type PetAccessoryListingCreateWithoutTargetSpeciesInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1005,10 +1054,12 @@ export type PetAccessoryListingUncheckedCreateWithoutTargetSpeciesInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1064,10 +1115,12 @@ export type PetAccessoryListingScalarWhereInput = {
   material?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   color?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   sizeOption?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetAccessoryListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetAccessoryListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetAccessoryListing">
+  tags?: Prisma.StringNullableListFilter<"PetAccessoryListing">
   description?: Prisma.StringFilter<"PetAccessoryListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetAccessoryListing"> | boolean
   storeName?: Prisma.StringFilter<"PetAccessoryListing"> | string
@@ -1093,10 +1146,12 @@ export type PetAccessoryListingCreateWithoutCreatedByInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1123,10 +1178,12 @@ export type PetAccessoryListingUncheckedCreateWithoutCreatedByInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1177,10 +1234,12 @@ export type PetAccessoryListingCreateManyTargetSpeciesInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1206,10 +1265,12 @@ export type PetAccessoryListingUpdateWithoutTargetSpeciesInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1235,10 +1296,12 @@ export type PetAccessoryListingUncheckedUpdateWithoutTargetSpeciesInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1264,10 +1327,12 @@ export type PetAccessoryListingUncheckedUpdateManyWithoutTargetSpeciesInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1294,10 +1359,12 @@ export type PetAccessoryListingCreateManyCreatedByInput = {
   material?: string | null
   color?: string | null
   sizeOption?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetAccessoryListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1322,10 +1389,12 @@ export type PetAccessoryListingUpdateWithoutCreatedByInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1352,10 +1421,12 @@ export type PetAccessoryListingUncheckedUpdateWithoutCreatedByInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1381,10 +1452,12 @@ export type PetAccessoryListingUncheckedUpdateManyWithoutCreatedByInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sizeOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetAccessoryListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetAccessoryListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetAccessoryListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1412,10 +1485,12 @@ export type PetAccessoryListingSelect<ExtArgs extends runtime.Types.Extensions.I
   material?: boolean
   color?: boolean
   sizeOption?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1444,10 +1519,12 @@ export type PetAccessoryListingSelectCreateManyAndReturn<ExtArgs extends runtime
   material?: boolean
   color?: boolean
   sizeOption?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1476,10 +1553,12 @@ export type PetAccessoryListingSelectUpdateManyAndReturn<ExtArgs extends runtime
   material?: boolean
   color?: boolean
   sizeOption?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1508,10 +1587,12 @@ export type PetAccessoryListingSelectScalar = {
   material?: boolean
   color?: boolean
   sizeOption?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1520,7 +1601,7 @@ export type PetAccessoryListingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PetAccessoryListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "category" | "brand" | "targetSpeciesId" | "dimensions" | "barSpacing" | "material" | "color" | "sizeOption" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petAccessoryListing"]>
+export type PetAccessoryListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "category" | "brand" | "targetSpeciesId" | "dimensions" | "barSpacing" | "material" | "color" | "sizeOption" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petAccessoryListing"]>
 export type PetAccessoryListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   targetSpecies?: boolean | Prisma.PetAccessoryListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetAccessoryListing$createdByArgs<ExtArgs>
@@ -1558,10 +1639,12 @@ export type $PetAccessoryListingPayload<ExtArgs extends runtime.Types.Extensions
     material: string | null
     color: string | null
     sizeOption: string | null
+    targetBreedId: string | null
     thumbnailImage: string | null
     coverImage: string
     galleryImages: string[]
     videoUrls: string[]
+    tags: string[]
     description: string
     isFeatured: boolean
     storeName: string
@@ -2010,10 +2093,12 @@ export interface PetAccessoryListingFieldRefs {
   readonly material: Prisma.FieldRef<"PetAccessoryListing", 'String'>
   readonly color: Prisma.FieldRef<"PetAccessoryListing", 'String'>
   readonly sizeOption: Prisma.FieldRef<"PetAccessoryListing", 'String'>
+  readonly targetBreedId: Prisma.FieldRef<"PetAccessoryListing", 'String'>
   readonly thumbnailImage: Prisma.FieldRef<"PetAccessoryListing", 'String'>
   readonly coverImage: Prisma.FieldRef<"PetAccessoryListing", 'String'>
   readonly galleryImages: Prisma.FieldRef<"PetAccessoryListing", 'String[]'>
   readonly videoUrls: Prisma.FieldRef<"PetAccessoryListing", 'String[]'>
+  readonly tags: Prisma.FieldRef<"PetAccessoryListing", 'String[]'>
   readonly description: Prisma.FieldRef<"PetAccessoryListing", 'String'>
   readonly isFeatured: Prisma.FieldRef<"PetAccessoryListing", 'Boolean'>
   readonly storeName: Prisma.FieldRef<"PetAccessoryListing", 'String'>

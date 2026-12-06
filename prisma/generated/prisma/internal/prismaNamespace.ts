@@ -415,6 +415,8 @@ export const ModelName = {
   NotificationRead: 'NotificationRead',
   PetSpecies: 'PetSpecies',
   PetBreed: 'PetBreed',
+  SupportTicket: 'SupportTicket',
+  SupportMessage: 'SupportMessage',
   SystemSetting: 'SystemSetting',
   User: 'User',
   Profile: 'Profile',
@@ -436,7 +438,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "guideCategory" | "guide" | "mediaAsset" | "guideFaq" | "guideBookmark" | "guideLike" | "guideComment" | "livePetListing" | "petFoodListing" | "petAccessoryListing" | "petBookListing" | "petMedicineListing" | "store" | "storeOrder" | "notification" | "notificationRead" | "petSpecies" | "petBreed" | "systemSetting" | "user" | "profile" | "session" | "visitor" | "pageView"
+    modelProps: "guideCategory" | "guide" | "mediaAsset" | "guideFaq" | "guideBookmark" | "guideLike" | "guideComment" | "livePetListing" | "petFoodListing" | "petAccessoryListing" | "petBookListing" | "petMedicineListing" | "store" | "storeOrder" | "notification" | "notificationRead" | "petSpecies" | "petBreed" | "supportTicket" | "supportMessage" | "systemSetting" | "user" | "profile" | "session" | "visitor" | "pageView"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1772,6 +1774,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SupportTicket: {
+      payload: Prisma.$SupportTicketPayload<ExtArgs>
+      fields: Prisma.SupportTicketFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SupportTicketFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SupportTicketFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>
+        }
+        findFirst: {
+          args: Prisma.SupportTicketFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SupportTicketFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>
+        }
+        findMany: {
+          args: Prisma.SupportTicketFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>[]
+        }
+        create: {
+          args: Prisma.SupportTicketCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>
+        }
+        createMany: {
+          args: Prisma.SupportTicketCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SupportTicketCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>[]
+        }
+        delete: {
+          args: Prisma.SupportTicketDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>
+        }
+        update: {
+          args: Prisma.SupportTicketUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>
+        }
+        deleteMany: {
+          args: Prisma.SupportTicketDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SupportTicketUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SupportTicketUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>[]
+        }
+        upsert: {
+          args: Prisma.SupportTicketUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>
+        }
+        aggregate: {
+          args: Prisma.SupportTicketAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSupportTicket>
+        }
+        groupBy: {
+          args: Prisma.SupportTicketGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SupportTicketGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SupportTicketCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SupportTicketCountAggregateOutputType> | number
+        }
+      }
+    }
+    SupportMessage: {
+      payload: Prisma.$SupportMessagePayload<ExtArgs>
+      fields: Prisma.SupportMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SupportMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SupportMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.SupportMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SupportMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>
+        }
+        findMany: {
+          args: Prisma.SupportMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>[]
+        }
+        create: {
+          args: Prisma.SupportMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>
+        }
+        createMany: {
+          args: Prisma.SupportMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SupportMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.SupportMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>
+        }
+        update: {
+          args: Prisma.SupportMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.SupportMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SupportMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SupportMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.SupportMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.SupportMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSupportMessage>
+        }
+        groupBy: {
+          args: Prisma.SupportMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SupportMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SupportMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SupportMessageCountAggregateOutputType> | number
+        }
+      }
+    }
     SystemSetting: {
       payload: Prisma.$SystemSettingPayload<ExtArgs>
       fields: Prisma.SystemSettingFieldRefs
@@ -2402,11 +2552,14 @@ export const LivePetListingScalarFieldEnum = {
   deliveryMethod: 'deliveryMethod',
   transitGuarantee: 'transitGuarantee',
   pickupAddress: 'pickupAddress',
+  targetSpeciesId: 'targetSpeciesId',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrl: 'videoUrl',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -2438,10 +2591,12 @@ export const PetFoodListingScalarFieldEnum = {
   guaranteedAnalysis: 'guaranteedAnalysis',
   expiryDate: 'expiryDate',
   isOrganic: 'isOrganic',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -2471,10 +2626,12 @@ export const PetAccessoryListingScalarFieldEnum = {
   material: 'material',
   color: 'color',
   sizeOption: 'sizeOption',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -2505,10 +2662,13 @@ export const PetBookListingScalarFieldEnum = {
   edition: 'edition',
   downloadUrl: 'downloadUrl',
   samplePdfUrl: 'samplePdfUrl',
+  targetSpeciesId: 'targetSpeciesId',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -2539,10 +2699,13 @@ export const PetMedicineListingScalarFieldEnum = {
   dosageInstructions: 'dosageInstructions',
   expiryDate: 'expiryDate',
   batchNumber: 'batchNumber',
+  targetSpeciesId: 'targetSpeciesId',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -2565,6 +2728,16 @@ export const StoreScalarFieldEnum = {
   logo: 'logo',
   status: 'status',
   rejectionReason: 'rejectionReason',
+  pendingChanges: 'pendingChanges',
+  pendingChangesRejectionReason: 'pendingChangesRejectionReason',
+  verificationStatus: 'verificationStatus',
+  nidNumber: 'nidNumber',
+  nidFrontUrl: 'nidFrontUrl',
+  nidBackUrl: 'nidBackUrl',
+  tinNumber: 'tinNumber',
+  tinCertificateUrl: 'tinCertificateUrl',
+  verificationRejectionReason: 'verificationRejectionReason',
+  verifiedAt: 'verifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2652,6 +2825,34 @@ export const PetBreedScalarFieldEnum = {
 } as const
 
 export type PetBreedScalarFieldEnum = (typeof PetBreedScalarFieldEnum)[keyof typeof PetBreedScalarFieldEnum]
+
+
+export const SupportTicketScalarFieldEnum = {
+  id: 'id',
+  ticketNumber: 'ticketNumber',
+  userId: 'userId',
+  subject: 'subject',
+  category: 'category',
+  priority: 'priority',
+  status: 'status',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SupportTicketScalarFieldEnum = (typeof SupportTicketScalarFieldEnum)[keyof typeof SupportTicketScalarFieldEnum]
+
+
+export const SupportMessageScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  senderId: 'senderId',
+  isAdminReply: 'isAdminReply',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type SupportMessageScalarFieldEnum = (typeof SupportMessageScalarFieldEnum)[keyof typeof SupportMessageScalarFieldEnum]
 
 
 export const SystemSettingScalarFieldEnum = {
@@ -3066,6 +3267,20 @@ export type ListEnumStoreStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
+ * Reference to a field of type 'StoreVerificationStatus'
+ */
+export type EnumStoreVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StoreVerificationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'StoreVerificationStatus[]'
+ */
+export type ListEnumStoreVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StoreVerificationStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'OrderStatus'
  */
 export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -3132,6 +3347,48 @@ export type EnumCareLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'CareLevel[]'
  */
 export type ListEnumCareLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CareLevel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TicketCategory'
+ */
+export type EnumTicketCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'TicketCategory[]'
+ */
+export type ListEnumTicketCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TicketPriority'
+ */
+export type EnumTicketPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketPriority'>
+    
+
+
+/**
+ * Reference to a field of type 'TicketPriority[]'
+ */
+export type ListEnumTicketPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketPriority[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TicketStatus'
+ */
+export type EnumTicketStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TicketStatus[]'
+ */
+export type ListEnumTicketStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TicketStatus[]'>
     
 
 
@@ -3317,6 +3574,8 @@ export type GlobalOmitConfig = {
   notificationRead?: Prisma.NotificationReadOmit
   petSpecies?: Prisma.PetSpeciesOmit
   petBreed?: Prisma.PetBreedOmit
+  supportTicket?: Prisma.SupportTicketOmit
+  supportMessage?: Prisma.SupportMessageOmit
   systemSetting?: Prisma.SystemSettingOmit
   user?: Prisma.UserOmit
   profile?: Prisma.ProfileOmit

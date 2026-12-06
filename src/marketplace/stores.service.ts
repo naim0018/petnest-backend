@@ -5,8 +5,17 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from 'prisma/generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { CreateStoreDto, UpdateOrderStatusDto } from './dto/store.dto';
+import {
+  AdminCreateStoreDto,
+  AdminReviewPendingChangesDto,
+  AdminUpdateStoreStatusDto,
+  AdminUpdateStoreVerificationDto,
+  CreateStoreDto,
+  SubmitStoreVerificationDto,
+  UpdateOrderStatusDto,
+} from './dto/store.dto';
 
 @Injectable()
 export class StoresService {
@@ -53,6 +62,35 @@ export class StoresService {
     });
   }
 
+  async resubmitStore(userId: string, dto: CreateStoreDto) {
+    const store = await this.prisma.store.findUnique({ where: { userId } });
+    if (!store) {
+      throw new NotFoundException('Store application not found');
+    }
+    if (store.status !== 'REJECTED') {
+      throw new BadRequestException(
+        'Only rejected store applications can be resubmitted',
+      );
+    }
+
+    const trimmedName = dto.name.trim();
+    const nameChanged = trimmedName !== store.name;
+
+    return this.prisma.store.update({
+      where: { id: store.id },
+      data: {
+        name: trimmedName,
+        slug: nameChanged ? this.toSlug(trimmedName) : store.slug,
+        description: dto.description.trim(),
+        phone: dto.phone.trim(),
+        address: dto.address.trim(),
+        logo: dto.logo ? dto.logo : store.logo,
+        status: 'RESUBMITTED',
+        rejectionReason: null,
+      },
+    });
+  }
+
   async getMyStoreOrders(userId: string) {
     const store = await this.prisma.store.findUnique({
       where: { userId },
@@ -95,6 +133,284 @@ export class StoresService {
     return this.prisma.storeOrder.update({
       where: { id: orderId },
       data: { status: dto.status },
+    });
+  }
+
+  // ==================== ADMIN ENDPOINTS ====================
+
+  async getAllStores() {
+    const stores = await this.prisma.store.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: {
+        _count: {
+          select: { orders: true },
+        },
+      },
+    });
+
+    const userIds = Array.from(new Set(stores.map((s) => s.userId)));
+    const users = userIds.length
+      ? await this.prisma.user.findMany({
+          where: { id: { in: userIds } },
+          select: {
+            id: true,
+            name: true,
+            email: true,
+          },
+        })
+      : [];
+
+    const userMap = new Map(users.map((u) => [u.id, u]));
+
+    const items = stores.map((s) => {
+      const owner = userMap.get(s.userId) ?? null;
+
+      return {
+        ...s,
+        ordersCount: s._count.orders,
+        owner: owner
+          ? {
+              id: owner.id,
+              name: owner.name || owner.email,
+              email: owner.email,
+            }
+          : null,
+      };
+    });
+
+    const stats = {
+      total: items.length,
+      approved: items.filter((s) => s.status === 'APPROVED').length,
+      pending: items.filter(
+        (s) => s.status === 'PENDING' || s.status === 'RESUBMITTED',
+      ).length,
+      rejected: items.filter((s) => s.status === 'REJECTED').length,
+      verified: items.filter((s) => s.verificationStatus === 'VERIFIED').length,
+      pendingVerification: items.filter(
+        (s) => s.verificationStatus === 'PENDING',
+      ).length,
+    };
+
+    return { items, stats };
+  }
+
+  async getStoreById(id: string) {
+    const store = await this.prisma.store.findUnique({
+      where: { id },
+      include: {
+        _count: {
+          select: { orders: true },
+        },
+        orders: {
+          orderBy: { createdAt: 'desc' },
+          take: 10,
+        },
+      },
+    });
+
+    if (!store) {
+      throw new NotFoundException('Store not found');
+    }
+
+    const owner = await this.prisma.user.findUnique({
+      where: { id: store.userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+      },
+    });
+
+    return {
+      ...store,
+      ordersCount: store._count.orders,
+      owner: owner
+        ? {
+            id: owner.id,
+            name: owner.name || owner.email,
+            email: owner.email,
+          }
+        : null,
+    };
+  }
+
+  async updateStoreStatus(id: string, dto: AdminUpdateStoreStatusDto) {
+    const store = await this.prisma.store.findUnique({ where: { id } });
+    if (!store) {
+      throw new NotFoundException('Store not found');
+    }
+
+    return this.prisma.store.update({
+      where: { id },
+      data: {
+        status: dto.status,
+        rejectionReason:
+          dto.status === 'REJECTED'
+            ? dto.rejectionReason?.trim() || 'Rejected by administrator'
+            : null,
+      },
+    });
+  }
+
+  async adminCreateStore(adminUserId: string, dto: AdminCreateStoreDto) {
+    const targetUserId = dto.userId?.trim() || adminUserId;
+
+    const existing = await this.prisma.store.findUnique({
+      where: { userId: targetUserId },
+    });
+    if (existing) {
+      throw new ConflictException('Target user already has a store');
+    }
+
+    return this.prisma.store.create({
+      data: {
+        userId: targetUserId,
+        name: dto.name.trim(),
+        slug: this.toSlug(dto.name),
+        description: dto.description.trim(),
+        phone: dto.phone.trim(),
+        address: dto.address.trim(),
+        logo: dto.logo || null,
+        status: 'APPROVED',
+      },
+    });
+  }
+
+  async submitStoreVerification(
+    userId: string,
+    dto: SubmitStoreVerificationDto,
+  ) {
+    const store = await this.prisma.store.findUnique({ where: { userId } });
+    if (!store) {
+      throw new NotFoundException('Store not found');
+    }
+    if (store.status !== 'APPROVED') {
+      throw new ForbiddenException(
+        'Your store must be approved before applying for a verification badge',
+      );
+    }
+
+    return this.prisma.store.update({
+      where: { id: store.id },
+      data: {
+        nidNumber: dto.nidNumber.trim(),
+        nidFrontUrl: dto.nidFrontUrl.trim(),
+        nidBackUrl: dto.nidBackUrl.trim(),
+        tinNumber: dto.tinNumber.trim(),
+        tinCertificateUrl: dto.tinCertificateUrl.trim(),
+        verificationStatus: 'PENDING',
+        verificationRejectionReason: null,
+      },
+    });
+  }
+
+  async updateStoreVerification(
+    id: string,
+    dto: AdminUpdateStoreVerificationDto,
+  ) {
+    const store = await this.prisma.store.findUnique({ where: { id } });
+    if (!store) {
+      throw new NotFoundException('Store not found');
+    }
+
+    const isVerified = dto.verificationStatus === 'VERIFIED';
+
+    return this.prisma.store.update({
+      where: { id },
+      data: {
+        verificationStatus: dto.verificationStatus,
+        verifiedAt: isVerified ? new Date() : null,
+        verificationRejectionReason: isVerified
+          ? null
+          : dto.rejectionReason?.trim() || 'Verification rejected by administrator',
+      },
+    });
+  }
+
+  async submitStoreChanges(userId: string, dto: CreateStoreDto) {
+    const store = await this.prisma.store.findUnique({ where: { userId } });
+    if (!store) {
+      throw new NotFoundException('Store not found');
+    }
+    if (store.status !== 'APPROVED') {
+      throw new ForbiddenException('Only approved stores can submit edits');
+    }
+    if (store.pendingChanges) {
+      throw new ConflictException(
+        'You already have pending store changes awaiting admin review',
+      );
+    }
+
+    const pendingChanges = {
+      name: dto.name.trim(),
+      description: dto.description.trim(),
+      phone: dto.phone.trim(),
+      address: dto.address.trim(),
+      logo: dto.logo ? dto.logo : store.logo,
+      submittedAt: new Date().toISOString(),
+    };
+
+    return this.prisma.store.update({
+      where: { id: store.id },
+      data: {
+        pendingChanges,
+        pendingChangesRejectionReason: null,
+      },
+    });
+  }
+
+  async reviewStoreChanges(id: string, dto: AdminReviewPendingChangesDto) {
+    const store = await this.prisma.store.findUnique({ where: { id } });
+    if (!store) {
+      throw new NotFoundException('Store not found');
+    }
+    if (!store.pendingChanges || typeof store.pendingChanges !== 'object') {
+      throw new BadRequestException('No pending changes found for this store');
+    }
+
+    if (dto.decision === 'REJECT') {
+      return this.prisma.store.update({
+        where: { id },
+        data: {
+          pendingChanges: Prisma.DbNull,
+          pendingChangesRejectionReason:
+            dto.rejectionReason?.trim() ||
+            'Requested store changes were rejected by administrator',
+        },
+      });
+    }
+
+    const changes = store.pendingChanges as Record<string, any>;
+    const nextName =
+      typeof changes.name === 'string' && changes.name.trim()
+        ? changes.name.trim()
+        : store.name;
+    const nameChanged = nextName !== store.name;
+
+    return this.prisma.store.update({
+      where: { id },
+      data: {
+        name: nextName,
+        slug: nameChanged ? this.toSlug(nextName) : store.slug,
+        description:
+          typeof changes.description === 'string'
+            ? changes.description.trim()
+            : store.description,
+        phone:
+          typeof changes.phone === 'string'
+            ? changes.phone.trim()
+            : store.phone,
+        address:
+          typeof changes.address === 'string'
+            ? changes.address.trim()
+            : store.address,
+        logo:
+          typeof changes.logo === 'string' && changes.logo.trim()
+            ? changes.logo.trim()
+            : store.logo,
+        pendingChanges: Prisma.DbNull,
+        pendingChangesRejectionReason: null,
+      },
     });
   }
 }

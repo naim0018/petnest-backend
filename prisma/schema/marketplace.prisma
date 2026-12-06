@@ -1,6 +1,8 @@
 enum ListingStatus {
   DRAFT
+  PENDING_REVIEW
   ACTIVE
+  REJECTED
   SOLD_OUT
   ARCHIVED
 }
@@ -110,12 +112,15 @@ model LivePetListing {
   deliveryMethod       LiveDeliveryMethod       @default(LOCAL_PICKUP)
   transitGuarantee     Boolean                  @default(false)
   pickupAddress        String?
+  targetSpeciesId      String?
+  targetBreedId        String?
 
   thumbnailImage       String?
   coverImage           String
   galleryImages        String[]                 @default([])
   videoUrl             String?
   videoUrls            String[]                 @default([])
+  tags                 String[]          @default([])
   description          String                   @db.Text
   isFeatured           Boolean                  @default(false)
 
@@ -158,11 +163,13 @@ model PetFoodListing {
   guaranteedAnalysis   Json?             // { protein: "14%", fat: "6%", fiber: "4%" }
   expiryDate           DateTime?
   isOrganic            Boolean           @default(false)
+  targetBreedId        String?
 
   thumbnailImage       String?
   coverImage           String
   galleryImages        String[]          @default([])
   videoUrls            String[]          @default([])
+  tags                 String[]          @default([])
   description          String            @db.Text
   isFeatured           Boolean           @default(false)
 
@@ -202,11 +209,13 @@ model PetAccessoryListing {
   material             String?           // e.g. "Powder-coated iron"
   color                String?
   sizeOption           String?           // "S", "M", "L", "XL"
+  targetBreedId        String?
 
   thumbnailImage       String?
   coverImage           String
   galleryImages        String[]          @default([])
   videoUrls            String[]          @default([])
+  tags                 String[]          @default([])
   description          String            @db.Text
   isFeatured           Boolean           @default(false)
 
@@ -245,11 +254,14 @@ model PetBookListing {
   edition              String?
   downloadUrl          String?           // For DIGITAL_PDF
   samplePdfUrl         String?
+  targetSpeciesId      String?
+  targetBreedId        String?
 
   thumbnailImage       String?
   coverImage           String
   galleryImages        String[]          @default([])
   videoUrls            String[]          @default([])
+  tags                 String[]          @default([])
   description          String            @db.Text
   isFeatured           Boolean           @default(false)
 
@@ -288,11 +300,14 @@ model PetMedicineListing {
   dosageInstructions   String             @db.Text
   expiryDate           DateTime?
   batchNumber          String?
+  targetSpeciesId      String?
+  targetBreedId        String?
 
   thumbnailImage       String?
   coverImage           String
   galleryImages        String[]           @default([])
   videoUrls            String[]           @default([])
+  tags                 String[]          @default([])
   description          String             @db.Text
   isFeatured           Boolean            @default(false)
 
@@ -315,7 +330,15 @@ model PetMedicineListing {
 
 enum StoreStatus {
   PENDING
+  RESUBMITTED
   APPROVED
+  REJECTED
+}
+
+enum StoreVerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
   REJECTED
 }
 
@@ -328,23 +351,35 @@ enum OrderStatus {
 }
 
 model Store {
-  id              String       @id @default(cuid())
-  userId          String       @unique
-  name            String
-  slug            String       @unique
-  description     String       @db.Text
-  phone           String
-  address         String
-  logo            String?
-  status          StoreStatus  @default(PENDING)
-  rejectionReason String?
+  id                          String                  @id @default(cuid())
+  userId                      String                  @unique
+  name                        String
+  slug                        String                  @unique
+  description                 String                  @db.Text
+  phone                       String
+  address                     String
+  logo                        String?
+  status                        StoreStatus             @default(PENDING)
+  rejectionReason               String?
+  pendingChanges                Json?
+  pendingChangesRejectionReason String?
 
-  orders          StoreOrder[]
+  verificationStatus          StoreVerificationStatus @default(UNVERIFIED)
+  nidNumber                   String?
+  nidFrontUrl                 String?
+  nidBackUrl                  String?
+  tinNumber                   String?
+  tinCertificateUrl           String?
+  verificationRejectionReason String?
+  verifiedAt                  DateTime?
 
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  orders                      StoreOrder[]
+
+  createdAt                   DateTime                @default(now())
+  updatedAt                   DateTime                @updatedAt
 
   @@index([status])
+  @@index([verificationStatus])
 }
 
 model StoreOrder {

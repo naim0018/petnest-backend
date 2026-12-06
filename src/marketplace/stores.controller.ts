@@ -9,8 +9,18 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Roles } from 'src/common/decorators/roles.decoretors';
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard';
-import { CreateStoreDto, UpdateOrderStatusDto } from './dto/store.dto';
+import { RoleGuard } from 'src/common/guards/role.guard';
+import {
+  AdminCreateStoreDto,
+  AdminReviewPendingChangesDto,
+  AdminUpdateStoreStatusDto,
+  AdminUpdateStoreVerificationDto,
+  CreateStoreDto,
+  SubmitStoreVerificationDto,
+  UpdateOrderStatusDto,
+} from './dto/store.dto';
 import { StoresService } from './stores.service';
 
 @ApiTags('Marketplace Stores')
@@ -32,6 +42,18 @@ export class StoresController {
     return this.service.createStore(req.user.userId, dto);
   }
 
+  @Patch('me/resubmit')
+  @ApiOperation({ summary: 'Resubmit a rejected store application' })
+  resubmitStore(@Req() req: any, @Body() dto: CreateStoreDto) {
+    return this.service.resubmitStore(req.user.userId, dto);
+  }
+
+  @Patch('me/changes')
+  @ApiOperation({ summary: 'Seller: Submit store edits for admin verification before going live' })
+  submitStoreChanges(@Req() req: any, @Body() dto: CreateStoreDto) {
+    return this.service.submitStoreChanges(req.user.userId, dto);
+  }
+
   @Get('me/orders')
   @ApiOperation({ summary: 'Get orders for authenticated user store' })
   getMyStoreOrders(@Req() req: any) {
@@ -46,5 +68,73 @@ export class StoresController {
     @Body() dto: UpdateOrderStatusDto,
   ) {
     return this.service.updateStoreOrderStatus(req.user.userId, id, dto);
+  }
+
+  @Patch('me/verification')
+  @ApiOperation({ summary: 'Seller: Submit NID & TIN documents for manual verification badge' })
+  submitStoreVerification(
+    @Req() req: any,
+    @Body() dto: SubmitStoreVerificationDto,
+  ) {
+    return this.service.submitStoreVerification(req.user.userId, dto);
+  }
+
+  // ==================== ADMIN ENDPOINTS ====================
+
+  @Get()
+  @UseGuards(RoleGuard)
+  @Roles('ADMIN', 'SUPERADMIN')
+  @ApiOperation({ summary: 'Admin: List all user stores with stats' })
+  getAllStores() {
+    return this.service.getAllStores();
+  }
+
+  @Post('admin')
+  @UseGuards(RoleGuard)
+  @Roles('ADMIN', 'SUPERADMIN')
+  @ApiOperation({ summary: 'Admin: Create an auto-approved partner store' })
+  adminCreateStore(@Req() req: any, @Body() dto: AdminCreateStoreDto) {
+    return this.service.adminCreateStore(req.user.userId, dto);
+  }
+
+  @Get(':id')
+  @UseGuards(RoleGuard)
+  @Roles('ADMIN', 'SUPERADMIN')
+  @ApiOperation({ summary: 'Admin: Get store details by ID' })
+  getStoreById(@Param('id') id: string) {
+    return this.service.getStoreById(id);
+  }
+
+  @Patch(':id/status')
+  @UseGuards(RoleGuard)
+  @Roles('ADMIN', 'SUPERADMIN')
+  @ApiOperation({ summary: 'Admin: Approve or reject a store application' })
+  updateStoreStatus(
+    @Param('id') id: string,
+    @Body() dto: AdminUpdateStoreStatusDto,
+  ) {
+    return this.service.updateStoreStatus(id, dto);
+  }
+
+  @Patch(':id/verification')
+  @UseGuards(RoleGuard)
+  @Roles('ADMIN', 'SUPERADMIN')
+  @ApiOperation({ summary: 'Admin: Manually verify or reject seller NID & TIN documents' })
+  updateStoreVerification(
+    @Param('id') id: string,
+    @Body() dto: AdminUpdateStoreVerificationDto,
+  ) {
+    return this.service.updateStoreVerification(id, dto);
+  }
+
+  @Patch(':id/changes')
+  @UseGuards(RoleGuard)
+  @Roles('ADMIN', 'SUPERADMIN')
+  @ApiOperation({ summary: 'Admin: Approve or reject pending store edits' })
+  reviewStoreChanges(
+    @Param('id') id: string,
+    @Body() dto: AdminReviewPendingChangesDto,
+  ) {
+    return this.service.reviewStoreChanges(id, dto);
   }
 }

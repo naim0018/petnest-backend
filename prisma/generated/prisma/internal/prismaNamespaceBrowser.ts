@@ -69,6 +69,8 @@ export const ModelName = {
   NotificationRead: 'NotificationRead',
   PetSpecies: 'PetSpecies',
   PetBreed: 'PetBreed',
+  SupportTicket: 'SupportTicket',
+  SupportMessage: 'SupportMessage',
   SystemSetting: 'SystemSetting',
   User: 'User',
   Profile: 'Profile',
@@ -240,11 +242,14 @@ export const LivePetListingScalarFieldEnum = {
   deliveryMethod: 'deliveryMethod',
   transitGuarantee: 'transitGuarantee',
   pickupAddress: 'pickupAddress',
+  targetSpeciesId: 'targetSpeciesId',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrl: 'videoUrl',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -276,10 +281,12 @@ export const PetFoodListingScalarFieldEnum = {
   guaranteedAnalysis: 'guaranteedAnalysis',
   expiryDate: 'expiryDate',
   isOrganic: 'isOrganic',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -309,10 +316,12 @@ export const PetAccessoryListingScalarFieldEnum = {
   material: 'material',
   color: 'color',
   sizeOption: 'sizeOption',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -343,10 +352,13 @@ export const PetBookListingScalarFieldEnum = {
   edition: 'edition',
   downloadUrl: 'downloadUrl',
   samplePdfUrl: 'samplePdfUrl',
+  targetSpeciesId: 'targetSpeciesId',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -377,10 +389,13 @@ export const PetMedicineListingScalarFieldEnum = {
   dosageInstructions: 'dosageInstructions',
   expiryDate: 'expiryDate',
   batchNumber: 'batchNumber',
+  targetSpeciesId: 'targetSpeciesId',
+  targetBreedId: 'targetBreedId',
   thumbnailImage: 'thumbnailImage',
   coverImage: 'coverImage',
   galleryImages: 'galleryImages',
   videoUrls: 'videoUrls',
+  tags: 'tags',
   description: 'description',
   isFeatured: 'isFeatured',
   storeName: 'storeName',
@@ -403,6 +418,16 @@ export const StoreScalarFieldEnum = {
   logo: 'logo',
   status: 'status',
   rejectionReason: 'rejectionReason',
+  pendingChanges: 'pendingChanges',
+  pendingChangesRejectionReason: 'pendingChangesRejectionReason',
+  verificationStatus: 'verificationStatus',
+  nidNumber: 'nidNumber',
+  nidFrontUrl: 'nidFrontUrl',
+  nidBackUrl: 'nidBackUrl',
+  tinNumber: 'tinNumber',
+  tinCertificateUrl: 'tinCertificateUrl',
+  verificationRejectionReason: 'verificationRejectionReason',
+  verifiedAt: 'verifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -490,6 +515,34 @@ export const PetBreedScalarFieldEnum = {
 } as const
 
 export type PetBreedScalarFieldEnum = (typeof PetBreedScalarFieldEnum)[keyof typeof PetBreedScalarFieldEnum]
+
+
+export const SupportTicketScalarFieldEnum = {
+  id: 'id',
+  ticketNumber: 'ticketNumber',
+  userId: 'userId',
+  subject: 'subject',
+  category: 'category',
+  priority: 'priority',
+  status: 'status',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SupportTicketScalarFieldEnum = (typeof SupportTicketScalarFieldEnum)[keyof typeof SupportTicketScalarFieldEnum]
+
+
+export const SupportMessageScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  senderId: 'senderId',
+  isAdminReply: 'isAdminReply',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type SupportMessageScalarFieldEnum = (typeof SupportMessageScalarFieldEnum)[keyof typeof SupportMessageScalarFieldEnum]
 
 
 export const SystemSettingScalarFieldEnum = {

@@ -26,11 +26,10 @@ export class AccessoriesController {
 
   @Post()
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RoleGuard)
-  @Roles('ADMIN', 'SUPERADMIN')
+  @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Create pet accessory listing' })
   create(@Body() dto: CreateAccessoryDto, @CurrentUser() user: any) {
-    return this.service.create(dto, user?.id);
+    return this.service.create(dto, user);
   }
 
   @Get()

@@ -26,11 +26,10 @@ export class BooksController {
 
   @Post()
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RoleGuard)
-  @Roles('ADMIN', 'SUPERADMIN')
+  @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Create pet book listing' })
   create(@Body() dto: CreateBookDto, @CurrentUser() user: any) {
-    return this.service.create(dto, user?.id);
+    return this.service.create(dto, user);
   }
 
   @Get()

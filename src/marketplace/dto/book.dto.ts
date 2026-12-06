@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsArray,
@@ -204,6 +205,21 @@ export class UpdateBookDto {
   @IsArray()
   @IsString({ each: true })
   videoUrls?: string[];
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  tags?: string[];
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  targetSpeciesId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  targetBreedId?: string;
 
   @IsOptional()
   @IsString()

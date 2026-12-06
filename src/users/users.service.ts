@@ -467,4 +467,70 @@ export class UsersService {
 
     return updatedUser;
   }
+
+  async getMyActivity(userId: string) {
+    const [bookmarksCount, likesCount, commentsCount, bookmarks, likes, comments] =
+      await Promise.all([
+        this.prisma.guideBookmark.count({ where: { userId } }),
+        this.prisma.guideLike.count({ where: { userId } }),
+        this.prisma.guideComment.count({ where: { userId } }),
+        this.prisma.guideBookmark.findMany({
+          where: { userId },
+          take: 10,
+          orderBy: { createdAt: 'desc' },
+          include: { guide: { select: { title: true, slug: true } } },
+        }),
+        this.prisma.guideLike.findMany({
+          where: { userId },
+          take: 10,
+          orderBy: { createdAt: 'desc' },
+          include: { guide: { select: { title: true, slug: true } } },
+        }),
+        this.prisma.guideComment.findMany({
+          where: { userId },
+          take: 10,
+          orderBy: { createdAt: 'desc' },
+          include: { guide: { select: { title: true, slug: true } } },
+        }),
+      ]);
+
+    const items = [
+      ...bookmarks.map((b) => ({
+        id: `bookmark-${b.id}`,
+        type: 'BOOKMARK' as const,
+        action: 'Bookmarked guide',
+        target: b.guide.title,
+        href: `/guides/${b.guide.slug}`,
+        createdAt: b.createdAt,
+      })),
+      ...likes.map((l) => ({
+        id: `like-${l.id}`,
+        type: 'LIKE' as const,
+        action: 'Liked guide',
+        target: l.guide.title,
+        href: `/guides/${l.guide.slug}`,
+        createdAt: l.createdAt,
+      })),
+      ...comments.map((c) => ({
+        id: `comment-${c.id}`,
+        type: 'COMMENT' as const,
+        action: 'Commented on guide',
+        target: c.guide.title,
+        href: `/guides/${c.guide.slug}`,
+        createdAt: c.createdAt,
+      })),
+    ]
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 20);
+
+    return {
+      stats: {
+        bookmarksCount,
+        likesCount,
+        commentsCount,
+        totalInteractions: bookmarksCount + likesCount + commentsCount,
+      },
+      items,
+    };
+  }
 }

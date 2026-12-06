@@ -122,4 +122,10 @@ export class UsersController {
   ) {
     return this.usersService.remove(id, currentUserId);
   }
+
+  @Get('me/activity')
+  @ApiOperation({ summary: 'Get authenticated user recent activity' })
+  async getMyActivity(@CurrentUser('userId') userId: string) {
+    return this.usersService.getMyActivity(userId);
+  }
 }

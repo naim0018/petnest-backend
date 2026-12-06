@@ -63,6 +63,8 @@ export type PetBookListingMinAggregateOutputType = {
   edition: string | null
   downloadUrl: string | null
   samplePdfUrl: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -92,6 +94,8 @@ export type PetBookListingMaxAggregateOutputType = {
   edition: string | null
   downloadUrl: string | null
   samplePdfUrl: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -121,10 +125,13 @@ export type PetBookListingCountAggregateOutputType = {
   edition: number
   downloadUrl: number
   samplePdfUrl: number
+  targetSpeciesId: number
+  targetBreedId: number
   thumbnailImage: number
   coverImage: number
   galleryImages: number
   videoUrls: number
+  tags: number
   description: number
   isFeatured: number
   storeName: number
@@ -172,6 +179,8 @@ export type PetBookListingMinAggregateInputType = {
   edition?: true
   downloadUrl?: true
   samplePdfUrl?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -201,6 +210,8 @@ export type PetBookListingMaxAggregateInputType = {
   edition?: true
   downloadUrl?: true
   samplePdfUrl?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -230,10 +241,13 @@ export type PetBookListingCountAggregateInputType = {
   edition?: true
   downloadUrl?: true
   samplePdfUrl?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   galleryImages?: true
   videoUrls?: true
+  tags?: true
   description?: true
   isFeatured?: true
   storeName?: true
@@ -348,10 +362,13 @@ export type PetBookListingGroupByOutputType = {
   edition: string | null
   downloadUrl: string | null
   samplePdfUrl: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string
   galleryImages: string[]
   videoUrls: string[]
+  tags: string[]
   description: string
   isFeatured: boolean
   storeName: string
@@ -402,10 +419,13 @@ export type PetBookListingWhereInput = {
   edition?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   downloadUrl?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   samplePdfUrl?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetBookListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetBookListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetBookListing">
+  tags?: Prisma.StringNullableListFilter<"PetBookListing">
   description?: Prisma.StringFilter<"PetBookListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetBookListing"> | boolean
   storeName?: Prisma.StringFilter<"PetBookListing"> | string
@@ -434,10 +454,13 @@ export type PetBookListingOrderByWithRelationInput = {
   edition?: Prisma.SortOrderInput | Prisma.SortOrder
   downloadUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   samplePdfUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -469,10 +492,13 @@ export type PetBookListingWhereUniqueInput = Prisma.AtLeast<{
   edition?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   downloadUrl?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   samplePdfUrl?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetBookListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetBookListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetBookListing">
+  tags?: Prisma.StringNullableListFilter<"PetBookListing">
   description?: Prisma.StringFilter<"PetBookListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetBookListing"> | boolean
   storeName?: Prisma.StringFilter<"PetBookListing"> | string
@@ -501,10 +527,13 @@ export type PetBookListingOrderByWithAggregationInput = {
   edition?: Prisma.SortOrderInput | Prisma.SortOrder
   downloadUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   samplePdfUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -540,10 +569,13 @@ export type PetBookListingScalarWhereWithAggregatesInput = {
   edition?: Prisma.StringNullableWithAggregatesFilter<"PetBookListing"> | string | null
   downloadUrl?: Prisma.StringNullableWithAggregatesFilter<"PetBookListing"> | string | null
   samplePdfUrl?: Prisma.StringNullableWithAggregatesFilter<"PetBookListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableWithAggregatesFilter<"PetBookListing"> | string | null
+  targetBreedId?: Prisma.StringNullableWithAggregatesFilter<"PetBookListing"> | string | null
   thumbnailImage?: Prisma.StringNullableWithAggregatesFilter<"PetBookListing"> | string | null
   coverImage?: Prisma.StringWithAggregatesFilter<"PetBookListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetBookListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetBookListing">
+  tags?: Prisma.StringNullableListFilter<"PetBookListing">
   description?: Prisma.StringWithAggregatesFilter<"PetBookListing"> | string
   isFeatured?: Prisma.BoolWithAggregatesFilter<"PetBookListing"> | boolean
   storeName?: Prisma.StringWithAggregatesFilter<"PetBookListing"> | string
@@ -571,10 +603,13 @@ export type PetBookListingCreateInput = {
   edition?: string | null
   downloadUrl?: string | null
   samplePdfUrl?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetBookListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -602,10 +637,13 @@ export type PetBookListingUncheckedCreateInput = {
   edition?: string | null
   downloadUrl?: string | null
   samplePdfUrl?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetBookListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -633,10 +671,13 @@ export type PetBookListingUpdateInput = {
   edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   downloadUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   samplePdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetBookListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -664,10 +705,13 @@ export type PetBookListingUncheckedUpdateInput = {
   edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   downloadUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   samplePdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetBookListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -695,10 +739,13 @@ export type PetBookListingCreateManyInput = {
   edition?: string | null
   downloadUrl?: string | null
   samplePdfUrl?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetBookListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -726,10 +773,13 @@ export type PetBookListingUpdateManyMutationInput = {
   edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   downloadUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   samplePdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetBookListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -756,10 +806,13 @@ export type PetBookListingUncheckedUpdateManyInput = {
   edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   downloadUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   samplePdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetBookListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -787,10 +840,13 @@ export type PetBookListingCountOrderByAggregateInput = {
   edition?: Prisma.SortOrder
   downloadUrl?: Prisma.SortOrder
   samplePdfUrl?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -827,6 +883,8 @@ export type PetBookListingMaxOrderByAggregateInput = {
   edition?: Prisma.SortOrder
   downloadUrl?: Prisma.SortOrder
   samplePdfUrl?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -856,6 +914,8 @@ export type PetBookListingMinOrderByAggregateInput = {
   edition?: Prisma.SortOrder
   downloadUrl?: Prisma.SortOrder
   samplePdfUrl?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -893,6 +953,10 @@ export type PetBookListingCreatevideoUrlsInput = {
   set: string[]
 }
 
+export type PetBookListingCreatetagsInput = {
+  set: string[]
+}
+
 export type EnumBookFormatFieldUpdateOperationsInput = {
   set?: $Enums.BookFormat
 }
@@ -903,6 +967,11 @@ export type PetBookListingUpdategalleryImagesInput = {
 }
 
 export type PetBookListingUpdatevideoUrlsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type PetBookListingUpdatetagsInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -968,10 +1037,13 @@ export type PetBookListingCreateWithoutCreatedByInput = {
   edition?: string | null
   downloadUrl?: string | null
   samplePdfUrl?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetBookListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -998,10 +1070,13 @@ export type PetBookListingUncheckedCreateWithoutCreatedByInput = {
   edition?: string | null
   downloadUrl?: string | null
   samplePdfUrl?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetBookListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1057,10 +1132,13 @@ export type PetBookListingScalarWhereInput = {
   edition?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   downloadUrl?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   samplePdfUrl?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetBookListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetBookListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetBookListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetBookListing">
+  tags?: Prisma.StringNullableListFilter<"PetBookListing">
   description?: Prisma.StringFilter<"PetBookListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetBookListing"> | boolean
   storeName?: Prisma.StringFilter<"PetBookListing"> | string
@@ -1088,10 +1166,13 @@ export type PetBookListingCreateManyCreatedByInput = {
   edition?: string | null
   downloadUrl?: string | null
   samplePdfUrl?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetBookListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1118,10 +1199,13 @@ export type PetBookListingUpdateWithoutCreatedByInput = {
   edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   downloadUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   samplePdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetBookListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1148,10 +1232,13 @@ export type PetBookListingUncheckedUpdateWithoutCreatedByInput = {
   edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   downloadUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   samplePdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetBookListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1178,10 +1265,13 @@ export type PetBookListingUncheckedUpdateManyWithoutCreatedByInput = {
   edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   downloadUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   samplePdfUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetBookListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetBookListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetBookListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1210,10 +1300,13 @@ export type PetBookListingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   edition?: boolean
   downloadUrl?: boolean
   samplePdfUrl?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1242,10 +1335,13 @@ export type PetBookListingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   edition?: boolean
   downloadUrl?: boolean
   samplePdfUrl?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1274,10 +1370,13 @@ export type PetBookListingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   edition?: boolean
   downloadUrl?: boolean
   samplePdfUrl?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1306,10 +1405,13 @@ export type PetBookListingSelectScalar = {
   edition?: boolean
   downloadUrl?: boolean
   samplePdfUrl?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1318,7 +1420,7 @@ export type PetBookListingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PetBookListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "author" | "publisher" | "language" | "format" | "isbn" | "totalPages" | "publicationYear" | "edition" | "downloadUrl" | "samplePdfUrl" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petBookListing"]>
+export type PetBookListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "author" | "publisher" | "language" | "format" | "isbn" | "totalPages" | "publicationYear" | "edition" | "downloadUrl" | "samplePdfUrl" | "targetSpeciesId" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petBookListing"]>
 export type PetBookListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.PetBookListing$createdByArgs<ExtArgs>
 }
@@ -1353,10 +1455,13 @@ export type $PetBookListingPayload<ExtArgs extends runtime.Types.Extensions.Inte
     edition: string | null
     downloadUrl: string | null
     samplePdfUrl: string | null
+    targetSpeciesId: string | null
+    targetBreedId: string | null
     thumbnailImage: string | null
     coverImage: string
     galleryImages: string[]
     videoUrls: string[]
+    tags: string[]
     description: string
     isFeatured: boolean
     storeName: string
@@ -1805,10 +1910,13 @@ export interface PetBookListingFieldRefs {
   readonly edition: Prisma.FieldRef<"PetBookListing", 'String'>
   readonly downloadUrl: Prisma.FieldRef<"PetBookListing", 'String'>
   readonly samplePdfUrl: Prisma.FieldRef<"PetBookListing", 'String'>
+  readonly targetSpeciesId: Prisma.FieldRef<"PetBookListing", 'String'>
+  readonly targetBreedId: Prisma.FieldRef<"PetBookListing", 'String'>
   readonly thumbnailImage: Prisma.FieldRef<"PetBookListing", 'String'>
   readonly coverImage: Prisma.FieldRef<"PetBookListing", 'String'>
   readonly galleryImages: Prisma.FieldRef<"PetBookListing", 'String[]'>
   readonly videoUrls: Prisma.FieldRef<"PetBookListing", 'String[]'>
+  readonly tags: Prisma.FieldRef<"PetBookListing", 'String[]'>
   readonly description: Prisma.FieldRef<"PetBookListing", 'String'>
   readonly isFeatured: Prisma.FieldRef<"PetBookListing", 'Boolean'>
   readonly storeName: Prisma.FieldRef<"PetBookListing", 'String'>

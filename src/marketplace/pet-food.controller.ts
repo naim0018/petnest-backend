@@ -26,11 +26,10 @@ export class PetFoodController {
 
   @Post()
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RoleGuard)
-  @Roles('ADMIN', 'SUPERADMIN')
+  @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Create pet food listing' })
   create(@Body() dto: CreatePetFoodDto, @CurrentUser() user: any) {
-    return this.service.create(dto, user?.id);
+    return this.service.create(dto, user);
   }
 
   @Get()

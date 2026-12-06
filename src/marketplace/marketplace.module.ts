@@ -23,8 +23,8 @@ import { StoresService } from './stores.service';
     AccessoriesController,
     BooksController,
     MedicineController,
-    MarketplaceController,
     StoresController,
+    MarketplaceController,
   ],
   providers: [
     LivePetsService,

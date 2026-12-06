@@ -35,6 +35,15 @@ export type StoreMinAggregateOutputType = {
   logo: string | null
   status: $Enums.StoreStatus | null
   rejectionReason: string | null
+  pendingChangesRejectionReason: string | null
+  verificationStatus: $Enums.StoreVerificationStatus | null
+  nidNumber: string | null
+  nidFrontUrl: string | null
+  nidBackUrl: string | null
+  tinNumber: string | null
+  tinCertificateUrl: string | null
+  verificationRejectionReason: string | null
+  verifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +59,15 @@ export type StoreMaxAggregateOutputType = {
   logo: string | null
   status: $Enums.StoreStatus | null
   rejectionReason: string | null
+  pendingChangesRejectionReason: string | null
+  verificationStatus: $Enums.StoreVerificationStatus | null
+  nidNumber: string | null
+  nidFrontUrl: string | null
+  nidBackUrl: string | null
+  tinNumber: string | null
+  tinCertificateUrl: string | null
+  verificationRejectionReason: string | null
+  verifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +83,16 @@ export type StoreCountAggregateOutputType = {
   logo: number
   status: number
   rejectionReason: number
+  pendingChanges: number
+  pendingChangesRejectionReason: number
+  verificationStatus: number
+  nidNumber: number
+  nidFrontUrl: number
+  nidBackUrl: number
+  tinNumber: number
+  tinCertificateUrl: number
+  verificationRejectionReason: number
+  verifiedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -82,6 +110,15 @@ export type StoreMinAggregateInputType = {
   logo?: true
   status?: true
   rejectionReason?: true
+  pendingChangesRejectionReason?: true
+  verificationStatus?: true
+  nidNumber?: true
+  nidFrontUrl?: true
+  nidBackUrl?: true
+  tinNumber?: true
+  tinCertificateUrl?: true
+  verificationRejectionReason?: true
+  verifiedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -97,6 +134,15 @@ export type StoreMaxAggregateInputType = {
   logo?: true
   status?: true
   rejectionReason?: true
+  pendingChangesRejectionReason?: true
+  verificationStatus?: true
+  nidNumber?: true
+  nidFrontUrl?: true
+  nidBackUrl?: true
+  tinNumber?: true
+  tinCertificateUrl?: true
+  verificationRejectionReason?: true
+  verifiedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +158,16 @@ export type StoreCountAggregateInputType = {
   logo?: true
   status?: true
   rejectionReason?: true
+  pendingChanges?: true
+  pendingChangesRejectionReason?: true
+  verificationStatus?: true
+  nidNumber?: true
+  nidFrontUrl?: true
+  nidBackUrl?: true
+  tinNumber?: true
+  tinCertificateUrl?: true
+  verificationRejectionReason?: true
+  verifiedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -200,6 +256,16 @@ export type StoreGroupByOutputType = {
   logo: string | null
   status: $Enums.StoreStatus
   rejectionReason: string | null
+  pendingChanges: runtime.JsonValue | null
+  pendingChangesRejectionReason: string | null
+  verificationStatus: $Enums.StoreVerificationStatus
+  nidNumber: string | null
+  nidFrontUrl: string | null
+  nidBackUrl: string | null
+  tinNumber: string | null
+  tinCertificateUrl: string | null
+  verificationRejectionReason: string | null
+  verifiedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: StoreCountAggregateOutputType | null
@@ -236,6 +302,16 @@ export type StoreWhereInput = {
   logo?: Prisma.StringNullableFilter<"Store"> | string | null
   status?: Prisma.EnumStoreStatusFilter<"Store"> | $Enums.StoreStatus
   rejectionReason?: Prisma.StringNullableFilter<"Store"> | string | null
+  pendingChanges?: Prisma.JsonNullableFilter<"Store">
+  pendingChangesRejectionReason?: Prisma.StringNullableFilter<"Store"> | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFilter<"Store"> | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.StringNullableFilter<"Store"> | string | null
+  nidFrontUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  nidBackUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  tinNumber?: Prisma.StringNullableFilter<"Store"> | string | null
+  tinCertificateUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  verificationRejectionReason?: Prisma.StringNullableFilter<"Store"> | string | null
+  verifiedAt?: Prisma.DateTimeNullableFilter<"Store"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   orders?: Prisma.StoreOrderListRelationFilter
@@ -252,6 +328,16 @@ export type StoreOrderByWithRelationInput = {
   logo?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChanges?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChangesRejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationStatus?: Prisma.SortOrder
+  nidNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  nidFrontUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  nidBackUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  tinNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  tinCertificateUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationRejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   orders?: Prisma.StoreOrderOrderByRelationAggregateInput
@@ -271,6 +357,16 @@ export type StoreWhereUniqueInput = Prisma.AtLeast<{
   logo?: Prisma.StringNullableFilter<"Store"> | string | null
   status?: Prisma.EnumStoreStatusFilter<"Store"> | $Enums.StoreStatus
   rejectionReason?: Prisma.StringNullableFilter<"Store"> | string | null
+  pendingChanges?: Prisma.JsonNullableFilter<"Store">
+  pendingChangesRejectionReason?: Prisma.StringNullableFilter<"Store"> | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFilter<"Store"> | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.StringNullableFilter<"Store"> | string | null
+  nidFrontUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  nidBackUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  tinNumber?: Prisma.StringNullableFilter<"Store"> | string | null
+  tinCertificateUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  verificationRejectionReason?: Prisma.StringNullableFilter<"Store"> | string | null
+  verifiedAt?: Prisma.DateTimeNullableFilter<"Store"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   orders?: Prisma.StoreOrderListRelationFilter
@@ -287,6 +383,16 @@ export type StoreOrderByWithAggregationInput = {
   logo?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChanges?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChangesRejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationStatus?: Prisma.SortOrder
+  nidNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  nidFrontUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  nidBackUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  tinNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  tinCertificateUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationRejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StoreCountOrderByAggregateInput
@@ -308,6 +414,16 @@ export type StoreScalarWhereWithAggregatesInput = {
   logo?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
   status?: Prisma.EnumStoreStatusWithAggregatesFilter<"Store"> | $Enums.StoreStatus
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  pendingChanges?: Prisma.JsonNullableWithAggregatesFilter<"Store">
+  pendingChangesRejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusWithAggregatesFilter<"Store"> | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  nidFrontUrl?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  nidBackUrl?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  tinNumber?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  tinCertificateUrl?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  verificationRejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  verifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Store"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Store"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Store"> | Date | string
 }
@@ -323,6 +439,16 @@ export type StoreCreateInput = {
   logo?: string | null
   status?: $Enums.StoreStatus
   rejectionReason?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: string | null
+  verificationStatus?: $Enums.StoreVerificationStatus
+  nidNumber?: string | null
+  nidFrontUrl?: string | null
+  nidBackUrl?: string | null
+  tinNumber?: string | null
+  tinCertificateUrl?: string | null
+  verificationRejectionReason?: string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.StoreOrderCreateNestedManyWithoutStoreInput
@@ -339,6 +465,16 @@ export type StoreUncheckedCreateInput = {
   logo?: string | null
   status?: $Enums.StoreStatus
   rejectionReason?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: string | null
+  verificationStatus?: $Enums.StoreVerificationStatus
+  nidNumber?: string | null
+  nidFrontUrl?: string | null
+  nidBackUrl?: string | null
+  tinNumber?: string | null
+  tinCertificateUrl?: string | null
+  verificationRejectionReason?: string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.StoreOrderUncheckedCreateNestedManyWithoutStoreInput
@@ -355,6 +491,16 @@ export type StoreUpdateInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFieldUpdateOperationsInput | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidFrontUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidBackUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinCertificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.StoreOrderUpdateManyWithoutStoreNestedInput
@@ -371,6 +517,16 @@ export type StoreUncheckedUpdateInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFieldUpdateOperationsInput | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidFrontUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidBackUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinCertificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.StoreOrderUncheckedUpdateManyWithoutStoreNestedInput
@@ -387,6 +543,16 @@ export type StoreCreateManyInput = {
   logo?: string | null
   status?: $Enums.StoreStatus
   rejectionReason?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: string | null
+  verificationStatus?: $Enums.StoreVerificationStatus
+  nidNumber?: string | null
+  nidFrontUrl?: string | null
+  nidBackUrl?: string | null
+  tinNumber?: string | null
+  tinCertificateUrl?: string | null
+  verificationRejectionReason?: string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -402,6 +568,16 @@ export type StoreUpdateManyMutationInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFieldUpdateOperationsInput | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidFrontUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidBackUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinCertificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +593,16 @@ export type StoreUncheckedUpdateManyInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFieldUpdateOperationsInput | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidFrontUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidBackUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinCertificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -432,6 +618,16 @@ export type StoreCountOrderByAggregateInput = {
   logo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  pendingChanges?: Prisma.SortOrder
+  pendingChangesRejectionReason?: Prisma.SortOrder
+  verificationStatus?: Prisma.SortOrder
+  nidNumber?: Prisma.SortOrder
+  nidFrontUrl?: Prisma.SortOrder
+  nidBackUrl?: Prisma.SortOrder
+  tinNumber?: Prisma.SortOrder
+  tinCertificateUrl?: Prisma.SortOrder
+  verificationRejectionReason?: Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -447,6 +643,15 @@ export type StoreMaxOrderByAggregateInput = {
   logo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  pendingChangesRejectionReason?: Prisma.SortOrder
+  verificationStatus?: Prisma.SortOrder
+  nidNumber?: Prisma.SortOrder
+  nidFrontUrl?: Prisma.SortOrder
+  nidBackUrl?: Prisma.SortOrder
+  tinNumber?: Prisma.SortOrder
+  tinCertificateUrl?: Prisma.SortOrder
+  verificationRejectionReason?: Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -462,6 +667,15 @@ export type StoreMinOrderByAggregateInput = {
   logo?: Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  pendingChangesRejectionReason?: Prisma.SortOrder
+  verificationStatus?: Prisma.SortOrder
+  nidNumber?: Prisma.SortOrder
+  nidFrontUrl?: Prisma.SortOrder
+  nidBackUrl?: Prisma.SortOrder
+  tinNumber?: Prisma.SortOrder
+  tinCertificateUrl?: Prisma.SortOrder
+  verificationRejectionReason?: Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -473,6 +687,10 @@ export type StoreScalarRelationFilter = {
 
 export type EnumStoreStatusFieldUpdateOperationsInput = {
   set?: $Enums.StoreStatus
+}
+
+export type EnumStoreVerificationStatusFieldUpdateOperationsInput = {
+  set?: $Enums.StoreVerificationStatus
 }
 
 export type StoreCreateNestedOneWithoutOrdersInput = {
@@ -500,6 +718,16 @@ export type StoreCreateWithoutOrdersInput = {
   logo?: string | null
   status?: $Enums.StoreStatus
   rejectionReason?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: string | null
+  verificationStatus?: $Enums.StoreVerificationStatus
+  nidNumber?: string | null
+  nidFrontUrl?: string | null
+  nidBackUrl?: string | null
+  tinNumber?: string | null
+  tinCertificateUrl?: string | null
+  verificationRejectionReason?: string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -515,6 +743,16 @@ export type StoreUncheckedCreateWithoutOrdersInput = {
   logo?: string | null
   status?: $Enums.StoreStatus
   rejectionReason?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: string | null
+  verificationStatus?: $Enums.StoreVerificationStatus
+  nidNumber?: string | null
+  nidFrontUrl?: string | null
+  nidBackUrl?: string | null
+  tinNumber?: string | null
+  tinCertificateUrl?: string | null
+  verificationRejectionReason?: string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -546,6 +784,16 @@ export type StoreUpdateWithoutOrdersInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFieldUpdateOperationsInput | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidFrontUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidBackUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinCertificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -561,6 +809,16 @@ export type StoreUncheckedUpdateWithoutOrdersInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumStoreVerificationStatusFieldUpdateOperationsInput | $Enums.StoreVerificationStatus
+  nidNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidFrontUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nidBackUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinCertificateUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationRejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -607,6 +865,16 @@ export type StoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   logo?: boolean
   status?: boolean
   rejectionReason?: boolean
+  pendingChanges?: boolean
+  pendingChangesRejectionReason?: boolean
+  verificationStatus?: boolean
+  nidNumber?: boolean
+  nidFrontUrl?: boolean
+  nidBackUrl?: boolean
+  tinNumber?: boolean
+  tinCertificateUrl?: boolean
+  verificationRejectionReason?: boolean
+  verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   orders?: boolean | Prisma.Store$ordersArgs<ExtArgs>
@@ -624,6 +892,16 @@ export type StoreSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   logo?: boolean
   status?: boolean
   rejectionReason?: boolean
+  pendingChanges?: boolean
+  pendingChangesRejectionReason?: boolean
+  verificationStatus?: boolean
+  nidNumber?: boolean
+  nidFrontUrl?: boolean
+  nidBackUrl?: boolean
+  tinNumber?: boolean
+  tinCertificateUrl?: boolean
+  verificationRejectionReason?: boolean
+  verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["store"]>
@@ -639,6 +917,16 @@ export type StoreSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   logo?: boolean
   status?: boolean
   rejectionReason?: boolean
+  pendingChanges?: boolean
+  pendingChangesRejectionReason?: boolean
+  verificationStatus?: boolean
+  nidNumber?: boolean
+  nidFrontUrl?: boolean
+  nidBackUrl?: boolean
+  tinNumber?: boolean
+  tinCertificateUrl?: boolean
+  verificationRejectionReason?: boolean
+  verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["store"]>
@@ -654,11 +942,21 @@ export type StoreSelectScalar = {
   logo?: boolean
   status?: boolean
   rejectionReason?: boolean
+  pendingChanges?: boolean
+  pendingChangesRejectionReason?: boolean
+  verificationStatus?: boolean
+  nidNumber?: boolean
+  nidFrontUrl?: boolean
+  nidBackUrl?: boolean
+  tinNumber?: boolean
+  tinCertificateUrl?: boolean
+  verificationRejectionReason?: boolean
+  verifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "slug" | "description" | "phone" | "address" | "logo" | "status" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["store"]>
+export type StoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "slug" | "description" | "phone" | "address" | "logo" | "status" | "rejectionReason" | "pendingChanges" | "pendingChangesRejectionReason" | "verificationStatus" | "nidNumber" | "nidFrontUrl" | "nidBackUrl" | "tinNumber" | "tinCertificateUrl" | "verificationRejectionReason" | "verifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["store"]>
 export type StoreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.Store$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.StoreCountOutputTypeDefaultArgs<ExtArgs>
@@ -682,6 +980,16 @@ export type $StorePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     logo: string | null
     status: $Enums.StoreStatus
     rejectionReason: string | null
+    pendingChanges: runtime.JsonValue | null
+    pendingChangesRejectionReason: string | null
+    verificationStatus: $Enums.StoreVerificationStatus
+    nidNumber: string | null
+    nidFrontUrl: string | null
+    nidBackUrl: string | null
+    tinNumber: string | null
+    tinCertificateUrl: string | null
+    verificationRejectionReason: string | null
+    verifiedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["store"]>
@@ -1118,6 +1426,16 @@ export interface StoreFieldRefs {
   readonly logo: Prisma.FieldRef<"Store", 'String'>
   readonly status: Prisma.FieldRef<"Store", 'StoreStatus'>
   readonly rejectionReason: Prisma.FieldRef<"Store", 'String'>
+  readonly pendingChanges: Prisma.FieldRef<"Store", 'Json'>
+  readonly pendingChangesRejectionReason: Prisma.FieldRef<"Store", 'String'>
+  readonly verificationStatus: Prisma.FieldRef<"Store", 'StoreVerificationStatus'>
+  readonly nidNumber: Prisma.FieldRef<"Store", 'String'>
+  readonly nidFrontUrl: Prisma.FieldRef<"Store", 'String'>
+  readonly nidBackUrl: Prisma.FieldRef<"Store", 'String'>
+  readonly tinNumber: Prisma.FieldRef<"Store", 'String'>
+  readonly tinCertificateUrl: Prisma.FieldRef<"Store", 'String'>
+  readonly verificationRejectionReason: Prisma.FieldRef<"Store", 'String'>
+  readonly verifiedAt: Prisma.FieldRef<"Store", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Store", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Store", 'DateTime'>
 }

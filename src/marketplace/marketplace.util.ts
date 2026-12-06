@@ -1,4 +1,6 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import { ListingStatus } from 'prisma/generated/prisma/client';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 export function slugifyListing(text: string): string {
   const base = text
@@ -20,6 +22,46 @@ export function isStaffRole(role?: string): boolean {
   if (!role) return false;
   const normalized = role.toUpperCase();
   return normalized === 'ADMIN' || normalized === 'SUPERADMIN';
+}
+
+export async function resolveCreateListingContext(
+  prisma: PrismaService,
+  user: { id?: string; userId?: string; role?: string } | undefined,
+  requestedStatus?: ListingStatus,
+  requestedStoreName?: string,
+): Promise<{
+  createdById?: string;
+  status: ListingStatus;
+  storeName?: string;
+}> {
+  const userId = user?.userId || user?.id;
+  if (isStaffRole(user?.role)) {
+    return {
+      createdById: userId,
+      status: requestedStatus ?? ListingStatus.DRAFT,
+      storeName: requestedStoreName,
+    };
+  }
+
+  if (!userId) {
+    throw new ForbiddenException('Authentication required');
+  }
+
+  const store = await prisma.store.findUnique({ where: { userId } });
+  if (!store || store.status !== 'APPROVED') {
+    throw new ForbiddenException(
+      'You need an approved store to create listings',
+    );
+  }
+
+  return {
+    createdById: userId,
+    status:
+      requestedStatus === ListingStatus.DRAFT
+        ? ListingStatus.DRAFT
+        : ListingStatus.PENDING_REVIEW,
+    storeName: store.name,
+  };
 }
 
 export function normalizeMediaPayload<T extends Record<string, any>>(

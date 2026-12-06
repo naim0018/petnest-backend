@@ -26,11 +26,10 @@ export class MedicineController {
 
   @Post()
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RoleGuard)
-  @Roles('ADMIN', 'SUPERADMIN')
+  @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Create medicine listing' })
   create(@Body() dto: CreateMedicineDto, @CurrentUser() user: any) {
-    return this.service.create(dto, user?.id);
+    return this.service.create(dto, user);
   }
 
   @Get()

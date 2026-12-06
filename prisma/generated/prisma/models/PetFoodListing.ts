@@ -61,6 +61,7 @@ export type PetFoodListingMinAggregateOutputType = {
   ingredients: string | null
   expiryDate: Date | null
   isOrganic: boolean | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -90,6 +91,7 @@ export type PetFoodListingMaxAggregateOutputType = {
   ingredients: string | null
   expiryDate: Date | null
   isOrganic: boolean | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -120,10 +122,12 @@ export type PetFoodListingCountAggregateOutputType = {
   guaranteedAnalysis: number
   expiryDate: number
   isOrganic: number
+  targetBreedId: number
   thumbnailImage: number
   coverImage: number
   galleryImages: number
   videoUrls: number
+  tags: number
   description: number
   isFeatured: number
   storeName: number
@@ -169,6 +173,7 @@ export type PetFoodListingMinAggregateInputType = {
   ingredients?: true
   expiryDate?: true
   isOrganic?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -198,6 +203,7 @@ export type PetFoodListingMaxAggregateInputType = {
   ingredients?: true
   expiryDate?: true
   isOrganic?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -228,10 +234,12 @@ export type PetFoodListingCountAggregateInputType = {
   guaranteedAnalysis?: true
   expiryDate?: true
   isOrganic?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   galleryImages?: true
   videoUrls?: true
+  tags?: true
   description?: true
   isFeatured?: true
   storeName?: true
@@ -347,10 +355,12 @@ export type PetFoodListingGroupByOutputType = {
   guaranteedAnalysis: runtime.JsonValue | null
   expiryDate: Date | null
   isOrganic: boolean
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string
   galleryImages: string[]
   videoUrls: string[]
+  tags: string[]
   description: string
   isFeatured: boolean
   storeName: string
@@ -402,10 +412,12 @@ export type PetFoodListingWhereInput = {
   guaranteedAnalysis?: Prisma.JsonNullableFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableFilter<"PetFoodListing"> | Date | string | null
   isOrganic?: Prisma.BoolFilter<"PetFoodListing"> | boolean
+  targetBreedId?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetFoodListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetFoodListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetFoodListing">
+  tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetFoodListing"> | boolean
   storeName?: Prisma.StringFilter<"PetFoodListing"> | string
@@ -436,10 +448,12 @@ export type PetFoodListingOrderByWithRelationInput = {
   guaranteedAnalysis?: Prisma.SortOrderInput | Prisma.SortOrder
   expiryDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isOrganic?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -473,10 +487,12 @@ export type PetFoodListingWhereUniqueInput = Prisma.AtLeast<{
   guaranteedAnalysis?: Prisma.JsonNullableFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableFilter<"PetFoodListing"> | Date | string | null
   isOrganic?: Prisma.BoolFilter<"PetFoodListing"> | boolean
+  targetBreedId?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetFoodListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetFoodListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetFoodListing">
+  tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetFoodListing"> | boolean
   storeName?: Prisma.StringFilter<"PetFoodListing"> | string
@@ -507,10 +523,12 @@ export type PetFoodListingOrderByWithAggregationInput = {
   guaranteedAnalysis?: Prisma.SortOrderInput | Prisma.SortOrder
   expiryDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isOrganic?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -547,10 +565,12 @@ export type PetFoodListingScalarWhereWithAggregatesInput = {
   guaranteedAnalysis?: Prisma.JsonNullableWithAggregatesFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableWithAggregatesFilter<"PetFoodListing"> | Date | string | null
   isOrganic?: Prisma.BoolWithAggregatesFilter<"PetFoodListing"> | boolean
+  targetBreedId?: Prisma.StringNullableWithAggregatesFilter<"PetFoodListing"> | string | null
   thumbnailImage?: Prisma.StringNullableWithAggregatesFilter<"PetFoodListing"> | string | null
   coverImage?: Prisma.StringWithAggregatesFilter<"PetFoodListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetFoodListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetFoodListing">
+  tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringWithAggregatesFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolWithAggregatesFilter<"PetFoodListing"> | boolean
   storeName?: Prisma.StringWithAggregatesFilter<"PetFoodListing"> | string
@@ -578,10 +598,12 @@ export type PetFoodListingCreateInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -611,10 +633,12 @@ export type PetFoodListingUncheckedCreateInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -642,10 +666,12 @@ export type PetFoodListingUpdateInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -675,10 +701,12 @@ export type PetFoodListingUncheckedUpdateInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -707,10 +735,12 @@ export type PetFoodListingCreateManyInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -738,10 +768,12 @@ export type PetFoodListingUpdateManyMutationInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -769,10 +801,12 @@ export type PetFoodListingUncheckedUpdateManyInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -801,10 +835,12 @@ export type PetFoodListingCountOrderByAggregateInput = {
   guaranteedAnalysis?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   isOrganic?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -840,6 +876,7 @@ export type PetFoodListingMaxOrderByAggregateInput = {
   ingredients?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   isOrganic?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -869,6 +906,7 @@ export type PetFoodListingMinOrderByAggregateInput = {
   ingredients?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   isOrganic?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -905,6 +943,10 @@ export type PetFoodListingCreatevideoUrlsInput = {
   set: string[]
 }
 
+export type PetFoodListingCreatetagsInput = {
+  set: string[]
+}
+
 export type EnumFoodTypeFieldUpdateOperationsInput = {
   set?: $Enums.FoodType
 }
@@ -923,6 +965,11 @@ export type PetFoodListingUpdategalleryImagesInput = {
 }
 
 export type PetFoodListingUpdatevideoUrlsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type PetFoodListingUpdatetagsInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -1030,10 +1077,12 @@ export type PetFoodListingCreateWithoutTargetSpeciesInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1061,10 +1110,12 @@ export type PetFoodListingUncheckedCreateWithoutTargetSpeciesInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1122,10 +1173,12 @@ export type PetFoodListingScalarWhereInput = {
   guaranteedAnalysis?: Prisma.JsonNullableFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableFilter<"PetFoodListing"> | Date | string | null
   isOrganic?: Prisma.BoolFilter<"PetFoodListing"> | boolean
+  targetBreedId?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetFoodListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetFoodListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetFoodListing">
+  tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetFoodListing"> | boolean
   storeName?: Prisma.StringFilter<"PetFoodListing"> | string
@@ -1153,10 +1206,12 @@ export type PetFoodListingCreateWithoutCreatedByInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1185,10 +1240,12 @@ export type PetFoodListingUncheckedCreateWithoutCreatedByInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1241,10 +1298,12 @@ export type PetFoodListingCreateManyTargetSpeciesInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1272,10 +1331,12 @@ export type PetFoodListingUpdateWithoutTargetSpeciesInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1303,10 +1364,12 @@ export type PetFoodListingUncheckedUpdateWithoutTargetSpeciesInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1334,10 +1397,12 @@ export type PetFoodListingUncheckedUpdateManyWithoutTargetSpeciesInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1366,10 +1431,12 @@ export type PetFoodListingCreateManyCreatedByInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
   isOrganic?: boolean
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetFoodListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1396,10 +1463,12 @@ export type PetFoodListingUpdateWithoutCreatedByInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1428,10 +1497,12 @@ export type PetFoodListingUncheckedUpdateWithoutCreatedByInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1459,10 +1530,12 @@ export type PetFoodListingUncheckedUpdateManyWithoutCreatedByInput = {
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isOrganic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetFoodListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetFoodListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1492,10 +1565,12 @@ export type PetFoodListingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   guaranteedAnalysis?: boolean
   expiryDate?: boolean
   isOrganic?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1526,10 +1601,12 @@ export type PetFoodListingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   guaranteedAnalysis?: boolean
   expiryDate?: boolean
   isOrganic?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1560,10 +1637,12 @@ export type PetFoodListingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   guaranteedAnalysis?: boolean
   expiryDate?: boolean
   isOrganic?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1594,10 +1673,12 @@ export type PetFoodListingSelectScalar = {
   guaranteedAnalysis?: boolean
   expiryDate?: boolean
   isOrganic?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1606,7 +1687,7 @@ export type PetFoodListingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PetFoodListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "brand" | "foodType" | "lifeStage" | "netWeight" | "weightUnit" | "targetSpeciesId" | "ingredients" | "guaranteedAnalysis" | "expiryDate" | "isOrganic" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petFoodListing"]>
+export type PetFoodListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "brand" | "foodType" | "lifeStage" | "netWeight" | "weightUnit" | "targetSpeciesId" | "ingredients" | "guaranteedAnalysis" | "expiryDate" | "isOrganic" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petFoodListing"]>
 export type PetFoodListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   targetSpecies?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
@@ -1646,10 +1727,12 @@ export type $PetFoodListingPayload<ExtArgs extends runtime.Types.Extensions.Inte
     guaranteedAnalysis: runtime.JsonValue | null
     expiryDate: Date | null
     isOrganic: boolean
+    targetBreedId: string | null
     thumbnailImage: string | null
     coverImage: string
     galleryImages: string[]
     videoUrls: string[]
+    tags: string[]
     description: string
     isFeatured: boolean
     storeName: string
@@ -2100,10 +2183,12 @@ export interface PetFoodListingFieldRefs {
   readonly guaranteedAnalysis: Prisma.FieldRef<"PetFoodListing", 'Json'>
   readonly expiryDate: Prisma.FieldRef<"PetFoodListing", 'DateTime'>
   readonly isOrganic: Prisma.FieldRef<"PetFoodListing", 'Boolean'>
+  readonly targetBreedId: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly thumbnailImage: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly coverImage: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly galleryImages: Prisma.FieldRef<"PetFoodListing", 'String[]'>
   readonly videoUrls: Prisma.FieldRef<"PetFoodListing", 'String[]'>
+  readonly tags: Prisma.FieldRef<"PetFoodListing", 'String[]'>
   readonly description: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly isFeatured: Prisma.FieldRef<"PetFoodListing", 'Boolean'>
   readonly storeName: Prisma.FieldRef<"PetFoodListing", 'String'>

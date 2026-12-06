@@ -65,6 +65,8 @@ export type LivePetListingMinAggregateOutputType = {
   deliveryMethod: $Enums.LiveDeliveryMethod | null
   transitGuarantee: boolean | null
   pickupAddress: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   videoUrl: string | null
@@ -101,6 +103,8 @@ export type LivePetListingMaxAggregateOutputType = {
   deliveryMethod: $Enums.LiveDeliveryMethod | null
   transitGuarantee: boolean | null
   pickupAddress: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   videoUrl: string | null
@@ -137,11 +141,14 @@ export type LivePetListingCountAggregateOutputType = {
   deliveryMethod: number
   transitGuarantee: number
   pickupAddress: number
+  targetSpeciesId: number
+  targetBreedId: number
   thumbnailImage: number
   coverImage: number
   galleryImages: number
   videoUrl: number
   videoUrls: number
+  tags: number
   description: number
   isFeatured: number
   storeName: number
@@ -191,6 +198,8 @@ export type LivePetListingMinAggregateInputType = {
   deliveryMethod?: true
   transitGuarantee?: true
   pickupAddress?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   videoUrl?: true
@@ -227,6 +236,8 @@ export type LivePetListingMaxAggregateInputType = {
   deliveryMethod?: true
   transitGuarantee?: true
   pickupAddress?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   videoUrl?: true
@@ -263,11 +274,14 @@ export type LivePetListingCountAggregateInputType = {
   deliveryMethod?: true
   transitGuarantee?: true
   pickupAddress?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   galleryImages?: true
   videoUrl?: true
   videoUrls?: true
+  tags?: true
   description?: true
   isFeatured?: true
   storeName?: true
@@ -388,11 +402,14 @@ export type LivePetListingGroupByOutputType = {
   deliveryMethod: $Enums.LiveDeliveryMethod
   transitGuarantee: boolean
   pickupAddress: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string
   galleryImages: string[]
   videoUrl: string | null
   videoUrls: string[]
+  tags: string[]
   description: string
   isFeatured: boolean
   storeName: string
@@ -449,11 +466,14 @@ export type LivePetListingWhereInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFilter<"LivePetListing"> | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFilter<"LivePetListing"> | boolean
   pickupAddress?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   coverImage?: Prisma.StringFilter<"LivePetListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"LivePetListing">
   videoUrl?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   videoUrls?: Prisma.StringNullableListFilter<"LivePetListing">
+  tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolFilter<"LivePetListing"> | boolean
   storeName?: Prisma.StringFilter<"LivePetListing"> | string
@@ -490,11 +510,14 @@ export type LivePetListingOrderByWithRelationInput = {
   deliveryMethod?: Prisma.SortOrder
   transitGuarantee?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -534,11 +557,14 @@ export type LivePetListingWhereUniqueInput = Prisma.AtLeast<{
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFilter<"LivePetListing"> | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFilter<"LivePetListing"> | boolean
   pickupAddress?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   coverImage?: Prisma.StringFilter<"LivePetListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"LivePetListing">
   videoUrl?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   videoUrls?: Prisma.StringNullableListFilter<"LivePetListing">
+  tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolFilter<"LivePetListing"> | boolean
   storeName?: Prisma.StringFilter<"LivePetListing"> | string
@@ -575,11 +601,14 @@ export type LivePetListingOrderByWithAggregationInput = {
   deliveryMethod?: Prisma.SortOrder
   transitGuarantee?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -621,11 +650,14 @@ export type LivePetListingScalarWhereWithAggregatesInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodWithAggregatesFilter<"LivePetListing"> | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolWithAggregatesFilter<"LivePetListing"> | boolean
   pickupAddress?: Prisma.StringNullableWithAggregatesFilter<"LivePetListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableWithAggregatesFilter<"LivePetListing"> | string | null
+  targetBreedId?: Prisma.StringNullableWithAggregatesFilter<"LivePetListing"> | string | null
   thumbnailImage?: Prisma.StringNullableWithAggregatesFilter<"LivePetListing"> | string | null
   coverImage?: Prisma.StringWithAggregatesFilter<"LivePetListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"LivePetListing">
   videoUrl?: Prisma.StringNullableWithAggregatesFilter<"LivePetListing"> | string | null
   videoUrls?: Prisma.StringNullableListFilter<"LivePetListing">
+  tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringWithAggregatesFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolWithAggregatesFilter<"LivePetListing"> | boolean
   storeName?: Prisma.StringWithAggregatesFilter<"LivePetListing"> | string
@@ -657,11 +689,14 @@ export type LivePetListingCreateInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -697,11 +732,14 @@ export type LivePetListingUncheckedCreateInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -733,11 +771,14 @@ export type LivePetListingUpdateInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -773,11 +814,14 @@ export type LivePetListingUncheckedUpdateInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -811,11 +855,14 @@ export type LivePetListingCreateManyInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -847,11 +894,14 @@ export type LivePetListingUpdateManyMutationInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -884,11 +934,14 @@ export type LivePetListingUncheckedUpdateManyInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -922,11 +975,14 @@ export type LivePetListingCountOrderByAggregateInput = {
   deliveryMethod?: Prisma.SortOrder
   transitGuarantee?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -967,6 +1023,8 @@ export type LivePetListingMaxOrderByAggregateInput = {
   deliveryMethod?: Prisma.SortOrder
   transitGuarantee?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrder
@@ -1003,6 +1061,8 @@ export type LivePetListingMinOrderByAggregateInput = {
   deliveryMethod?: Prisma.SortOrder
   transitGuarantee?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   videoUrl?: Prisma.SortOrder
@@ -1036,6 +1096,10 @@ export type LivePetListingCreategalleryImagesInput = {
 }
 
 export type LivePetListingCreatevideoUrlsInput = {
+  set: string[]
+}
+
+export type LivePetListingCreatetagsInput = {
   set: string[]
 }
 
@@ -1077,6 +1141,11 @@ export type LivePetListingUpdategalleryImagesInput = {
 }
 
 export type LivePetListingUpdatevideoUrlsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type LivePetListingUpdatetagsInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -1230,11 +1299,14 @@ export type LivePetListingCreateWithoutSpeciesInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1268,11 +1340,14 @@ export type LivePetListingUncheckedCreateWithoutSpeciesInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1335,11 +1410,14 @@ export type LivePetListingScalarWhereInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFilter<"LivePetListing"> | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFilter<"LivePetListing"> | boolean
   pickupAddress?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   coverImage?: Prisma.StringFilter<"LivePetListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"LivePetListing">
   videoUrl?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   videoUrls?: Prisma.StringNullableListFilter<"LivePetListing">
+  tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolFilter<"LivePetListing"> | boolean
   storeName?: Prisma.StringFilter<"LivePetListing"> | string
@@ -1371,11 +1449,14 @@ export type LivePetListingCreateWithoutBreedInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1409,11 +1490,14 @@ export type LivePetListingUncheckedCreateWithoutBreedInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1471,11 +1555,14 @@ export type LivePetListingCreateWithoutCreatedByInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1510,11 +1597,14 @@ export type LivePetListingUncheckedCreateWithoutCreatedByInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1572,11 +1662,14 @@ export type LivePetListingCreateManySpeciesInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1608,11 +1701,14 @@ export type LivePetListingUpdateWithoutSpeciesInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1646,11 +1742,14 @@ export type LivePetListingUncheckedUpdateWithoutSpeciesInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1683,11 +1782,14 @@ export type LivePetListingUncheckedUpdateManyWithoutSpeciesInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1720,11 +1822,14 @@ export type LivePetListingCreateManyBreedInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1756,11 +1861,14 @@ export type LivePetListingUpdateWithoutBreedInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1794,11 +1902,14 @@ export type LivePetListingUncheckedUpdateWithoutBreedInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1831,11 +1942,14 @@ export type LivePetListingUncheckedUpdateManyWithoutBreedInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1869,11 +1983,14 @@ export type LivePetListingCreateManyCreatedByInput = {
   deliveryMethod?: $Enums.LiveDeliveryMethod
   transitGuarantee?: boolean
   pickupAddress?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.LivePetListingCreategalleryImagesInput | string[]
   videoUrl?: string | null
   videoUrls?: Prisma.LivePetListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1904,11 +2021,14 @@ export type LivePetListingUpdateWithoutCreatedByInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1943,11 +2063,14 @@ export type LivePetListingUncheckedUpdateWithoutCreatedByInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1980,11 +2103,14 @@ export type LivePetListingUncheckedUpdateManyWithoutCreatedByInput = {
   deliveryMethod?: Prisma.EnumLiveDeliveryMethodFieldUpdateOperationsInput | $Enums.LiveDeliveryMethod
   transitGuarantee?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pickupAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.LivePetListingUpdategalleryImagesInput | string[]
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   videoUrls?: Prisma.LivePetListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2019,11 +2145,14 @@ export type LivePetListingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   deliveryMethod?: boolean
   transitGuarantee?: boolean
   pickupAddress?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrl?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -2060,11 +2189,14 @@ export type LivePetListingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   deliveryMethod?: boolean
   transitGuarantee?: boolean
   pickupAddress?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrl?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -2101,11 +2233,14 @@ export type LivePetListingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   deliveryMethod?: boolean
   transitGuarantee?: boolean
   pickupAddress?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrl?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -2142,11 +2277,14 @@ export type LivePetListingSelectScalar = {
   deliveryMethod?: boolean
   transitGuarantee?: boolean
   pickupAddress?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrl?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -2155,7 +2293,7 @@ export type LivePetListingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LivePetListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "quantity" | "speciesId" | "breedId" | "gender" | "ageText" | "dob" | "colorMutation" | "ringNumber" | "microchipId" | "healthStatus" | "dewormed" | "vaccinated" | "dnaSexingCertUrl" | "pedigreePaperUrl" | "deliveryMethod" | "transitGuarantee" | "pickupAddress" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrl" | "videoUrls" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["livePetListing"]>
+export type LivePetListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "quantity" | "speciesId" | "breedId" | "gender" | "ageText" | "dob" | "colorMutation" | "ringNumber" | "microchipId" | "healthStatus" | "dewormed" | "vaccinated" | "dnaSexingCertUrl" | "pedigreePaperUrl" | "deliveryMethod" | "transitGuarantee" | "pickupAddress" | "targetSpeciesId" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrl" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["livePetListing"]>
 export type LivePetListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   species?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
   breed?: boolean | Prisma.LivePetListing$breedArgs<ExtArgs>
@@ -2204,11 +2342,14 @@ export type $LivePetListingPayload<ExtArgs extends runtime.Types.Extensions.Inte
     deliveryMethod: $Enums.LiveDeliveryMethod
     transitGuarantee: boolean
     pickupAddress: string | null
+    targetSpeciesId: string | null
+    targetBreedId: string | null
     thumbnailImage: string | null
     coverImage: string
     galleryImages: string[]
     videoUrl: string | null
     videoUrls: string[]
+    tags: string[]
     description: string
     isFeatured: boolean
     storeName: string
@@ -2665,11 +2806,14 @@ export interface LivePetListingFieldRefs {
   readonly deliveryMethod: Prisma.FieldRef<"LivePetListing", 'LiveDeliveryMethod'>
   readonly transitGuarantee: Prisma.FieldRef<"LivePetListing", 'Boolean'>
   readonly pickupAddress: Prisma.FieldRef<"LivePetListing", 'String'>
+  readonly targetSpeciesId: Prisma.FieldRef<"LivePetListing", 'String'>
+  readonly targetBreedId: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly thumbnailImage: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly coverImage: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly galleryImages: Prisma.FieldRef<"LivePetListing", 'String[]'>
   readonly videoUrl: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly videoUrls: Prisma.FieldRef<"LivePetListing", 'String[]'>
+  readonly tags: Prisma.FieldRef<"LivePetListing", 'String[]'>
   readonly description: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly isFeatured: Prisma.FieldRef<"LivePetListing", 'Boolean'>
   readonly storeName: Prisma.FieldRef<"LivePetListing", 'String'>

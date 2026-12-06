@@ -31,7 +31,9 @@ export type GuideType = (typeof GuideType)[keyof typeof GuideType]
 
 export const ListingStatus = {
   DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
   ACTIVE: 'ACTIVE',
+  REJECTED: 'REJECTED',
   SOLD_OUT: 'SOLD_OUT',
   ARCHIVED: 'ARCHIVED'
 } as const
@@ -139,11 +141,22 @@ export type MedicineDosageForm = (typeof MedicineDosageForm)[keyof typeof Medici
 
 export const StoreStatus = {
   PENDING: 'PENDING',
+  RESUBMITTED: 'RESUBMITTED',
   APPROVED: 'APPROVED',
   REJECTED: 'REJECTED'
 } as const
 
 export type StoreStatus = (typeof StoreStatus)[keyof typeof StoreStatus]
+
+
+export const StoreVerificationStatus = {
+  UNVERIFIED: 'UNVERIFIED',
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type StoreVerificationStatus = (typeof StoreVerificationStatus)[keyof typeof StoreVerificationStatus]
 
 
 export const OrderStatus = {
@@ -188,6 +201,36 @@ export const CareLevel = {
 } as const
 
 export type CareLevel = (typeof CareLevel)[keyof typeof CareLevel]
+
+
+export const TicketStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus]
+
+
+export const TicketPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH'
+} as const
+
+export type TicketPriority = (typeof TicketPriority)[keyof typeof TicketPriority]
+
+
+export const TicketCategory = {
+  GENERAL: 'GENERAL',
+  ACCOUNT: 'ACCOUNT',
+  GUIDES: 'GUIDES',
+  MARKETPLACE: 'MARKETPLACE',
+  BUG: 'BUG'
+} as const
+
+export type TicketCategory = (typeof TicketCategory)[keyof typeof TicketCategory]
 
 
 export const Role = {

@@ -44,6 +44,10 @@ model User {
     notifications     Notification[]     @relation("UserNotifications")
     notificationReads NotificationRead[]
 
+    // Support Tickets
+    supportTickets  SupportTicket[]  @relation("UserSupportTickets")
+    supportMessages SupportMessage[] @relation("UserSupportMessages")
+
     // Marketplace Admin Relations
     createdLivePets       LivePetListing[]      @relation("AdminCreatedLivePets")
     createdPetFoods       PetFoodListing[]      @relation("AdminCreatedPetFoods")

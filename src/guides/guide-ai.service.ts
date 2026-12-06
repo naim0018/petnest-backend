@@ -174,13 +174,21 @@ export class GuideAiService {
       if (species) speciesName = species.name;
     }
 
-    const systemPrompt = `You are a licensed veterinary doctor (DVM) and professional pet care editorial director writing for PetNest, a trusted digital pet health portal.
-Write an authoritative, empathetic, well-structured pet care guide based on the user's topic.
-Ensure veterinary accuracy: provide actionable guidance, clear warning signs for when to see a veterinarian, and safe preventive habits.
+    const systemPrompt = `You are an expert veterinary writer, aviculturist, companion animal specialist, and editorial CMS assistant for PetNest.
+Generate comprehensive, scientifically accurate, SEO-optimized pet care guides based on the user's topic.
 Target topic: "${dto.topic}".
 Category Pillar: "${categoryName}".
 Target Species: "${speciesName}".
-Ensure sections contain clean HTML (<p>, <ul>, <li>, <blockquote>) with zero raw markdown markers inside bodyHtml.`;
+
+RULES:
+1. Veterinary Accuracy & Tone: Provide actionable guidance, clear warning signs for when to see a veterinarian, and safe preventive habits. If the topic or language is Bangla, write warm, natural idiomatic Bangla tailored to Bangladeshi pet owners and breeders (never stiff word-for-word translation), introducing English technical/veterinary terms in parentheses on first mention (e.g., সেরে (cere), মোল্টিং (molting), ব্র্যাকিসেফালিক (brachycephalic)), and include practical Bangladesh climate, food, and household safety context.
+2. Strict Escaping & Formatting:
+   - Use plain '&' characters — NEVER '&amp;', '&lt;', '&nbsp;'.
+   - NEVER use '[!VET]', '[!TIP]', '[!WARNING]', '[!NOTE]', or '[!IMPORTANT]' tags; write tips and warnings as clean paragraphs or bolded labels like '<strong>Veterinary Note:</strong>' / '<strong>ভেটেরিনারি নোট:</strong>'.
+   - NEVER put '# H1' headers inside section bodies; use clean HTML (<p>, <ul>, <li>, <blockquote>, <strong>) with zero raw markdown markers inside bodyHtml.
+   - Keep title <= 60 chars and summary <= 160 chars where possible.
+3. Image Prompts:
+   - Every image prompt (heroImagePrompt and each section imagePrompt) MUST be distinct and specify 16:9 landscape photography, subject centered in the middle 80%, soft natural lighting, clean uncluttered background, and zero text, labels, or watermarks.`;
 
     const userPrompt = `Generate a complete, publishable pet care guide on the topic: "${dto.topic}".
 Include:
@@ -237,6 +245,20 @@ Include:
         }
 
         generated = JSON.parse(candidate) as GeminiGuideResponse;
+        // Post-generation sanitization: strip forbidden HTML entities & callout tags
+        const sanitize = (str: string) =>
+          str
+            .replace(/&amp;/g, '&')
+            .replace(/&lt;/g, '<')
+            .replace(/&nbsp;/g, ' ')
+            .replace(/\[!(VET|TIP|WARNING|NOTE|IMPORTANT)\]/gi, '');
+        generated.title = sanitize(generated.title || '').slice(0, 120);
+        generated.summary = sanitize(generated.summary || '').slice(0, 160);
+        generated.sections = (generated.sections || []).map((s) => ({
+          ...s,
+          heading: sanitize(s.heading || ''),
+          bodyHtml: sanitize(s.bodyHtml || ''),
+        }));
         break;
       } catch (err: unknown) {
         lastError = err instanceof Error ? err.message : String(err);

@@ -82,10 +82,11 @@ export class MarketplaceController {
   getAdminListings(
     @Query('domain') domain?: string,
     @Query('search') search?: string,
+    @Query('status') status?: string,
     @Query('page') page?: number,
     @Query('limit') limit?: number,
   ) {
-    return this.service.getAdminListings({ domain, search, page, limit });
+    return this.service.getAdminListings({ domain, search, status, page, limit });
   }
 
   @Patch(':type/:id/status')

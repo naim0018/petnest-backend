@@ -58,6 +58,8 @@ export type PetMedicineListingMinAggregateOutputType = {
   dosageInstructions: string | null
   expiryDate: Date | null
   batchNumber: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -86,6 +88,8 @@ export type PetMedicineListingMaxAggregateOutputType = {
   dosageInstructions: string | null
   expiryDate: Date | null
   batchNumber: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string | null
   description: string | null
@@ -115,10 +119,13 @@ export type PetMedicineListingCountAggregateOutputType = {
   dosageInstructions: number
   expiryDate: number
   batchNumber: number
+  targetSpeciesId: number
+  targetBreedId: number
   thumbnailImage: number
   coverImage: number
   galleryImages: number
   videoUrls: number
+  tags: number
   description: number
   isFeatured: number
   storeName: number
@@ -161,6 +168,8 @@ export type PetMedicineListingMinAggregateInputType = {
   dosageInstructions?: true
   expiryDate?: true
   batchNumber?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -189,6 +198,8 @@ export type PetMedicineListingMaxAggregateInputType = {
   dosageInstructions?: true
   expiryDate?: true
   batchNumber?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   description?: true
@@ -218,10 +229,13 @@ export type PetMedicineListingCountAggregateInputType = {
   dosageInstructions?: true
   expiryDate?: true
   batchNumber?: true
+  targetSpeciesId?: true
+  targetBreedId?: true
   thumbnailImage?: true
   coverImage?: true
   galleryImages?: true
   videoUrls?: true
+  tags?: true
   description?: true
   isFeatured?: true
   storeName?: true
@@ -336,10 +350,13 @@ export type PetMedicineListingGroupByOutputType = {
   dosageInstructions: string
   expiryDate: Date | null
   batchNumber: string | null
+  targetSpeciesId: string | null
+  targetBreedId: string | null
   thumbnailImage: string | null
   coverImage: string
   galleryImages: string[]
   videoUrls: string[]
+  tags: string[]
   description: string
   isFeatured: boolean
   storeName: string
@@ -390,10 +407,13 @@ export type PetMedicineListingWhereInput = {
   dosageInstructions?: Prisma.StringFilter<"PetMedicineListing"> | string
   expiryDate?: Prisma.DateTimeNullableFilter<"PetMedicineListing"> | Date | string | null
   batchNumber?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetMedicineListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetMedicineListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetMedicineListing">
+  tags?: Prisma.StringNullableListFilter<"PetMedicineListing">
   description?: Prisma.StringFilter<"PetMedicineListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetMedicineListing"> | boolean
   storeName?: Prisma.StringFilter<"PetMedicineListing"> | string
@@ -422,10 +442,13 @@ export type PetMedicineListingOrderByWithRelationInput = {
   dosageInstructions?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrderInput | Prisma.SortOrder
   batchNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -457,10 +480,13 @@ export type PetMedicineListingWhereUniqueInput = Prisma.AtLeast<{
   dosageInstructions?: Prisma.StringFilter<"PetMedicineListing"> | string
   expiryDate?: Prisma.DateTimeNullableFilter<"PetMedicineListing"> | Date | string | null
   batchNumber?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetMedicineListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetMedicineListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetMedicineListing">
+  tags?: Prisma.StringNullableListFilter<"PetMedicineListing">
   description?: Prisma.StringFilter<"PetMedicineListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetMedicineListing"> | boolean
   storeName?: Prisma.StringFilter<"PetMedicineListing"> | string
@@ -489,10 +515,13 @@ export type PetMedicineListingOrderByWithAggregationInput = {
   dosageInstructions?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrderInput | Prisma.SortOrder
   batchNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -528,10 +557,13 @@ export type PetMedicineListingScalarWhereWithAggregatesInput = {
   dosageInstructions?: Prisma.StringWithAggregatesFilter<"PetMedicineListing"> | string
   expiryDate?: Prisma.DateTimeNullableWithAggregatesFilter<"PetMedicineListing"> | Date | string | null
   batchNumber?: Prisma.StringNullableWithAggregatesFilter<"PetMedicineListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableWithAggregatesFilter<"PetMedicineListing"> | string | null
+  targetBreedId?: Prisma.StringNullableWithAggregatesFilter<"PetMedicineListing"> | string | null
   thumbnailImage?: Prisma.StringNullableWithAggregatesFilter<"PetMedicineListing"> | string | null
   coverImage?: Prisma.StringWithAggregatesFilter<"PetMedicineListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetMedicineListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetMedicineListing">
+  tags?: Prisma.StringNullableListFilter<"PetMedicineListing">
   description?: Prisma.StringWithAggregatesFilter<"PetMedicineListing"> | string
   isFeatured?: Prisma.BoolWithAggregatesFilter<"PetMedicineListing"> | boolean
   storeName?: Prisma.StringWithAggregatesFilter<"PetMedicineListing"> | string
@@ -559,10 +591,13 @@ export type PetMedicineListingCreateInput = {
   dosageInstructions: string
   expiryDate?: Date | string | null
   batchNumber?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetMedicineListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -590,10 +625,13 @@ export type PetMedicineListingUncheckedCreateInput = {
   dosageInstructions: string
   expiryDate?: Date | string | null
   batchNumber?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetMedicineListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -621,10 +659,13 @@ export type PetMedicineListingUpdateInput = {
   dosageInstructions?: Prisma.StringFieldUpdateOperationsInput | string
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetMedicineListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -652,10 +693,13 @@ export type PetMedicineListingUncheckedUpdateInput = {
   dosageInstructions?: Prisma.StringFieldUpdateOperationsInput | string
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetMedicineListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -683,10 +727,13 @@ export type PetMedicineListingCreateManyInput = {
   dosageInstructions: string
   expiryDate?: Date | string | null
   batchNumber?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetMedicineListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -714,10 +761,13 @@ export type PetMedicineListingUpdateManyMutationInput = {
   dosageInstructions?: Prisma.StringFieldUpdateOperationsInput | string
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetMedicineListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -744,10 +794,13 @@ export type PetMedicineListingUncheckedUpdateManyInput = {
   dosageInstructions?: Prisma.StringFieldUpdateOperationsInput | string
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetMedicineListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -775,10 +828,13 @@ export type PetMedicineListingCountOrderByAggregateInput = {
   dosageInstructions?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   batchNumber?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   galleryImages?: Prisma.SortOrder
   videoUrls?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
@@ -812,6 +868,8 @@ export type PetMedicineListingMaxOrderByAggregateInput = {
   dosageInstructions?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   batchNumber?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -840,6 +898,8 @@ export type PetMedicineListingMinOrderByAggregateInput = {
   dosageInstructions?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   batchNumber?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrder
+  targetBreedId?: Prisma.SortOrder
   thumbnailImage?: Prisma.SortOrder
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -879,6 +939,10 @@ export type PetMedicineListingCreatevideoUrlsInput = {
   set: string[]
 }
 
+export type PetMedicineListingCreatetagsInput = {
+  set: string[]
+}
+
 export type EnumMedicineDosageFormFieldUpdateOperationsInput = {
   set?: $Enums.MedicineDosageForm
 }
@@ -894,6 +958,11 @@ export type PetMedicineListingUpdategalleryImagesInput = {
 }
 
 export type PetMedicineListingUpdatevideoUrlsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type PetMedicineListingUpdatetagsInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -959,10 +1028,13 @@ export type PetMedicineListingCreateWithoutCreatedByInput = {
   dosageInstructions: string
   expiryDate?: Date | string | null
   batchNumber?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetMedicineListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -989,10 +1061,13 @@ export type PetMedicineListingUncheckedCreateWithoutCreatedByInput = {
   dosageInstructions: string
   expiryDate?: Date | string | null
   batchNumber?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetMedicineListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1048,10 +1123,13 @@ export type PetMedicineListingScalarWhereInput = {
   dosageInstructions?: Prisma.StringFilter<"PetMedicineListing"> | string
   expiryDate?: Prisma.DateTimeNullableFilter<"PetMedicineListing"> | Date | string | null
   batchNumber?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
+  targetBreedId?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
   thumbnailImage?: Prisma.StringNullableFilter<"PetMedicineListing"> | string | null
   coverImage?: Prisma.StringFilter<"PetMedicineListing"> | string
   galleryImages?: Prisma.StringNullableListFilter<"PetMedicineListing">
   videoUrls?: Prisma.StringNullableListFilter<"PetMedicineListing">
+  tags?: Prisma.StringNullableListFilter<"PetMedicineListing">
   description?: Prisma.StringFilter<"PetMedicineListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetMedicineListing"> | boolean
   storeName?: Prisma.StringFilter<"PetMedicineListing"> | string
@@ -1079,10 +1157,13 @@ export type PetMedicineListingCreateManyCreatedByInput = {
   dosageInstructions: string
   expiryDate?: Date | string | null
   batchNumber?: string | null
+  targetSpeciesId?: string | null
+  targetBreedId?: string | null
   thumbnailImage?: string | null
   coverImage: string
   galleryImages?: Prisma.PetMedicineListingCreategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingCreatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
   storeName?: string
@@ -1109,10 +1190,13 @@ export type PetMedicineListingUpdateWithoutCreatedByInput = {
   dosageInstructions?: Prisma.StringFieldUpdateOperationsInput | string
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetMedicineListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1139,10 +1223,13 @@ export type PetMedicineListingUncheckedUpdateWithoutCreatedByInput = {
   dosageInstructions?: Prisma.StringFieldUpdateOperationsInput | string
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetMedicineListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1169,10 +1256,13 @@ export type PetMedicineListingUncheckedUpdateManyWithoutCreatedByInput = {
   dosageInstructions?: Prisma.StringFieldUpdateOperationsInput | string
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetBreedId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.StringFieldUpdateOperationsInput | string
   galleryImages?: Prisma.PetMedicineListingUpdategalleryImagesInput | string[]
   videoUrls?: Prisma.PetMedicineListingUpdatevideoUrlsInput | string[]
+  tags?: Prisma.PetMedicineListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1201,10 +1291,13 @@ export type PetMedicineListingSelect<ExtArgs extends runtime.Types.Extensions.In
   dosageInstructions?: boolean
   expiryDate?: boolean
   batchNumber?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1233,10 +1326,13 @@ export type PetMedicineListingSelectCreateManyAndReturn<ExtArgs extends runtime.
   dosageInstructions?: boolean
   expiryDate?: boolean
   batchNumber?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1265,10 +1361,13 @@ export type PetMedicineListingSelectUpdateManyAndReturn<ExtArgs extends runtime.
   dosageInstructions?: boolean
   expiryDate?: boolean
   batchNumber?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1297,10 +1396,13 @@ export type PetMedicineListingSelectScalar = {
   dosageInstructions?: boolean
   expiryDate?: boolean
   batchNumber?: boolean
+  targetSpeciesId?: boolean
+  targetBreedId?: boolean
   thumbnailImage?: boolean
   coverImage?: boolean
   galleryImages?: boolean
   videoUrls?: boolean
+  tags?: boolean
   description?: boolean
   isFeatured?: boolean
   storeName?: boolean
@@ -1309,7 +1411,7 @@ export type PetMedicineListingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PetMedicineListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "genericName" | "manufacturer" | "dosageForm" | "packSize" | "prescriptionRequired" | "targetSpeciesList" | "dosageInstructions" | "expiryDate" | "batchNumber" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petMedicineListing"]>
+export type PetMedicineListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "genericName" | "manufacturer" | "dosageForm" | "packSize" | "prescriptionRequired" | "targetSpeciesList" | "dosageInstructions" | "expiryDate" | "batchNumber" | "targetSpeciesId" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petMedicineListing"]>
 export type PetMedicineListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.PetMedicineListing$createdByArgs<ExtArgs>
 }
@@ -1344,10 +1446,13 @@ export type $PetMedicineListingPayload<ExtArgs extends runtime.Types.Extensions.
     dosageInstructions: string
     expiryDate: Date | null
     batchNumber: string | null
+    targetSpeciesId: string | null
+    targetBreedId: string | null
     thumbnailImage: string | null
     coverImage: string
     galleryImages: string[]
     videoUrls: string[]
+    tags: string[]
     description: string
     isFeatured: boolean
     storeName: string
@@ -1796,10 +1901,13 @@ export interface PetMedicineListingFieldRefs {
   readonly dosageInstructions: Prisma.FieldRef<"PetMedicineListing", 'String'>
   readonly expiryDate: Prisma.FieldRef<"PetMedicineListing", 'DateTime'>
   readonly batchNumber: Prisma.FieldRef<"PetMedicineListing", 'String'>
+  readonly targetSpeciesId: Prisma.FieldRef<"PetMedicineListing", 'String'>
+  readonly targetBreedId: Prisma.FieldRef<"PetMedicineListing", 'String'>
   readonly thumbnailImage: Prisma.FieldRef<"PetMedicineListing", 'String'>
   readonly coverImage: Prisma.FieldRef<"PetMedicineListing", 'String'>
   readonly galleryImages: Prisma.FieldRef<"PetMedicineListing", 'String[]'>
   readonly videoUrls: Prisma.FieldRef<"PetMedicineListing", 'String[]'>
+  readonly tags: Prisma.FieldRef<"PetMedicineListing", 'String[]'>
   readonly description: Prisma.FieldRef<"PetMedicineListing", 'String'>
   readonly isFeatured: Prisma.FieldRef<"PetMedicineListing", 'Boolean'>
   readonly storeName: Prisma.FieldRef<"PetMedicineListing", 'String'>

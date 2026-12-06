@@ -33,6 +33,7 @@ const ALLOWED_MIME_TYPES = [
   'image/png',
   'image/webp',
   'image/avif',
+  'application/pdf',
 ];
 
 const ALLOWED_VIDEO_MIME_TYPES = [

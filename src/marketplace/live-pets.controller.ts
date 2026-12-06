@@ -26,11 +26,10 @@ export class LivePetsController {
 
   @Post()
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, RoleGuard)
-  @Roles('ADMIN', 'SUPERADMIN')
+  @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Create live pet listing' })
   create(@Body() dto: CreateLivePetDto, @CurrentUser() user: any) {
-    return this.service.create(dto, user?.id);
+    return this.service.create(dto, user);
   }
 
   @Get()

@@ -130,6 +130,16 @@ export type PetSpecies = Prisma.PetSpeciesModel
  */
 export type PetBreed = Prisma.PetBreedModel
 /**
+ * Model SupportTicket
+ * 
+ */
+export type SupportTicket = Prisma.SupportTicketModel
+/**
+ * Model SupportMessage
+ * 
+ */
+export type SupportMessage = Prisma.SupportMessageModel
+/**
  * Model SystemSetting
  * 
  */
