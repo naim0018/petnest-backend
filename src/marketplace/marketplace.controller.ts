@@ -89,6 +89,15 @@ export class MarketplaceController {
     return this.service.getAdminListings({ domain, search, status, page, limit });
   }
 
+  @Get('admin/listings/:type/:id')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RoleGuard)
+  @Roles('ADMIN', 'SUPERADMIN')
+  @ApiOperation({ summary: 'Get full listing detail for admin review' })
+  getAdminListingById(@Param('type') type: string, @Param('id') id: string) {
+    return this.service.getAdminListingById(type, id);
+  }
+
   @Patch(':type/:id/status')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RoleGuard)
@@ -99,6 +108,6 @@ export class MarketplaceController {
     @Param('id') id: string,
     @Body() dto: UpdateStatusDto,
   ) {
-    return this.service.updateStatus(type, id, dto.status);
+    return this.service.updateStatus(type, id, dto.status, dto.rejectionReason);
   }
 }

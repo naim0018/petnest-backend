@@ -72,6 +72,7 @@ export type LivePetListingMinAggregateOutputType = {
   videoUrl: string | null
   description: string | null
   isFeatured: boolean | null
+  rejectionReason: string | null
   storeName: string | null
   createdById: string | null
   createdAt: Date | null
@@ -110,6 +111,7 @@ export type LivePetListingMaxAggregateOutputType = {
   videoUrl: string | null
   description: string | null
   isFeatured: boolean | null
+  rejectionReason: string | null
   storeName: string | null
   createdById: string | null
   createdAt: Date | null
@@ -151,6 +153,7 @@ export type LivePetListingCountAggregateOutputType = {
   tags: number
   description: number
   isFeatured: number
+  rejectionReason: number
   storeName: number
   createdById: number
   createdAt: number
@@ -205,6 +208,7 @@ export type LivePetListingMinAggregateInputType = {
   videoUrl?: true
   description?: true
   isFeatured?: true
+  rejectionReason?: true
   storeName?: true
   createdById?: true
   createdAt?: true
@@ -243,6 +247,7 @@ export type LivePetListingMaxAggregateInputType = {
   videoUrl?: true
   description?: true
   isFeatured?: true
+  rejectionReason?: true
   storeName?: true
   createdById?: true
   createdAt?: true
@@ -284,6 +289,7 @@ export type LivePetListingCountAggregateInputType = {
   tags?: true
   description?: true
   isFeatured?: true
+  rejectionReason?: true
   storeName?: true
   createdById?: true
   createdAt?: true
@@ -412,6 +418,7 @@ export type LivePetListingGroupByOutputType = {
   tags: string[]
   description: string
   isFeatured: boolean
+  rejectionReason: string | null
   storeName: string
   createdById: string | null
   createdAt: Date
@@ -476,6 +483,7 @@ export type LivePetListingWhereInput = {
   tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolFilter<"LivePetListing"> | boolean
+  rejectionReason?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   storeName?: Prisma.StringFilter<"LivePetListing"> | string
   createdById?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"LivePetListing"> | Date | string
@@ -520,6 +528,7 @@ export type LivePetListingOrderByWithRelationInput = {
   tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -567,6 +576,7 @@ export type LivePetListingWhereUniqueInput = Prisma.AtLeast<{
   tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolFilter<"LivePetListing"> | boolean
+  rejectionReason?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   storeName?: Prisma.StringFilter<"LivePetListing"> | string
   createdById?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"LivePetListing"> | Date | string
@@ -611,6 +621,7 @@ export type LivePetListingOrderByWithAggregationInput = {
   tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -660,6 +671,7 @@ export type LivePetListingScalarWhereWithAggregatesInput = {
   tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringWithAggregatesFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolWithAggregatesFilter<"LivePetListing"> | boolean
+  rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"LivePetListing"> | string | null
   storeName?: Prisma.StringWithAggregatesFilter<"LivePetListing"> | string
   createdById?: Prisma.StringNullableWithAggregatesFilter<"LivePetListing"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LivePetListing"> | Date | string
@@ -699,6 +711,7 @@ export type LivePetListingCreateInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -742,6 +755,7 @@ export type LivePetListingUncheckedCreateInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -781,6 +795,7 @@ export type LivePetListingUpdateInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -824,6 +839,7 @@ export type LivePetListingUncheckedUpdateInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -865,6 +881,7 @@ export type LivePetListingCreateManyInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -904,6 +921,7 @@ export type LivePetListingUpdateManyMutationInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -944,6 +962,7 @@ export type LivePetListingUncheckedUpdateManyInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -985,6 +1004,7 @@ export type LivePetListingCountOrderByAggregateInput = {
   tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1030,6 +1050,7 @@ export type LivePetListingMaxOrderByAggregateInput = {
   videoUrl?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1068,6 +1089,7 @@ export type LivePetListingMinOrderByAggregateInput = {
   videoUrl?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1309,6 +1331,7 @@ export type LivePetListingCreateWithoutSpeciesInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1350,6 +1373,7 @@ export type LivePetListingUncheckedCreateWithoutSpeciesInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -1420,6 +1444,7 @@ export type LivePetListingScalarWhereInput = {
   tags?: Prisma.StringNullableListFilter<"LivePetListing">
   description?: Prisma.StringFilter<"LivePetListing"> | string
   isFeatured?: Prisma.BoolFilter<"LivePetListing"> | boolean
+  rejectionReason?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   storeName?: Prisma.StringFilter<"LivePetListing"> | string
   createdById?: Prisma.StringNullableFilter<"LivePetListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"LivePetListing"> | Date | string
@@ -1459,6 +1484,7 @@ export type LivePetListingCreateWithoutBreedInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1500,6 +1526,7 @@ export type LivePetListingUncheckedCreateWithoutBreedInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -1565,6 +1592,7 @@ export type LivePetListingCreateWithoutCreatedByInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1607,6 +1635,7 @@ export type LivePetListingUncheckedCreateWithoutCreatedByInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1672,6 +1701,7 @@ export type LivePetListingCreateManySpeciesInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -1711,6 +1741,7 @@ export type LivePetListingUpdateWithoutSpeciesInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1752,6 +1783,7 @@ export type LivePetListingUncheckedUpdateWithoutSpeciesInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1792,6 +1824,7 @@ export type LivePetListingUncheckedUpdateManyWithoutSpeciesInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1832,6 +1865,7 @@ export type LivePetListingCreateManyBreedInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -1871,6 +1905,7 @@ export type LivePetListingUpdateWithoutBreedInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1912,6 +1947,7 @@ export type LivePetListingUncheckedUpdateWithoutBreedInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1952,6 +1988,7 @@ export type LivePetListingUncheckedUpdateManyWithoutBreedInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1993,6 +2030,7 @@ export type LivePetListingCreateManyCreatedByInput = {
   tags?: Prisma.LivePetListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2031,6 +2069,7 @@ export type LivePetListingUpdateWithoutCreatedByInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2073,6 +2112,7 @@ export type LivePetListingUncheckedUpdateWithoutCreatedByInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2113,6 +2153,7 @@ export type LivePetListingUncheckedUpdateManyWithoutCreatedByInput = {
   tags?: Prisma.LivePetListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2155,6 +2196,7 @@ export type LivePetListingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -2199,6 +2241,7 @@ export type LivePetListingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -2243,6 +2286,7 @@ export type LivePetListingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -2287,13 +2331,14 @@ export type LivePetListingSelectScalar = {
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LivePetListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "quantity" | "speciesId" | "breedId" | "gender" | "ageText" | "dob" | "colorMutation" | "ringNumber" | "microchipId" | "healthStatus" | "dewormed" | "vaccinated" | "dnaSexingCertUrl" | "pedigreePaperUrl" | "deliveryMethod" | "transitGuarantee" | "pickupAddress" | "targetSpeciesId" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrl" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["livePetListing"]>
+export type LivePetListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "quantity" | "speciesId" | "breedId" | "gender" | "ageText" | "dob" | "colorMutation" | "ringNumber" | "microchipId" | "healthStatus" | "dewormed" | "vaccinated" | "dnaSexingCertUrl" | "pedigreePaperUrl" | "deliveryMethod" | "transitGuarantee" | "pickupAddress" | "targetSpeciesId" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrl" | "videoUrls" | "tags" | "description" | "isFeatured" | "rejectionReason" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["livePetListing"]>
 export type LivePetListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   species?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
   breed?: boolean | Prisma.LivePetListing$breedArgs<ExtArgs>
@@ -2352,6 +2397,7 @@ export type $LivePetListingPayload<ExtArgs extends runtime.Types.Extensions.Inte
     tags: string[]
     description: string
     isFeatured: boolean
+    rejectionReason: string | null
     storeName: string
     createdById: string | null
     createdAt: Date
@@ -2816,6 +2862,7 @@ export interface LivePetListingFieldRefs {
   readonly tags: Prisma.FieldRef<"LivePetListing", 'String[]'>
   readonly description: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly isFeatured: Prisma.FieldRef<"LivePetListing", 'Boolean'>
+  readonly rejectionReason: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly storeName: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly createdById: Prisma.FieldRef<"LivePetListing", 'String'>
   readonly createdAt: Prisma.FieldRef<"LivePetListing", 'DateTime'>

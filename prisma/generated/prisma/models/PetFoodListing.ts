@@ -66,6 +66,7 @@ export type PetFoodListingMinAggregateOutputType = {
   coverImage: string | null
   description: string | null
   isFeatured: boolean | null
+  rejectionReason: string | null
   storeName: string | null
   createdById: string | null
   createdAt: Date | null
@@ -96,6 +97,7 @@ export type PetFoodListingMaxAggregateOutputType = {
   coverImage: string | null
   description: string | null
   isFeatured: boolean | null
+  rejectionReason: string | null
   storeName: string | null
   createdById: string | null
   createdAt: Date | null
@@ -130,6 +132,7 @@ export type PetFoodListingCountAggregateOutputType = {
   tags: number
   description: number
   isFeatured: number
+  rejectionReason: number
   storeName: number
   createdById: number
   createdAt: number
@@ -178,6 +181,7 @@ export type PetFoodListingMinAggregateInputType = {
   coverImage?: true
   description?: true
   isFeatured?: true
+  rejectionReason?: true
   storeName?: true
   createdById?: true
   createdAt?: true
@@ -208,6 +212,7 @@ export type PetFoodListingMaxAggregateInputType = {
   coverImage?: true
   description?: true
   isFeatured?: true
+  rejectionReason?: true
   storeName?: true
   createdById?: true
   createdAt?: true
@@ -242,6 +247,7 @@ export type PetFoodListingCountAggregateInputType = {
   tags?: true
   description?: true
   isFeatured?: true
+  rejectionReason?: true
   storeName?: true
   createdById?: true
   createdAt?: true
@@ -363,6 +369,7 @@ export type PetFoodListingGroupByOutputType = {
   tags: string[]
   description: string
   isFeatured: boolean
+  rejectionReason: string | null
   storeName: string
   createdById: string | null
   createdAt: Date
@@ -420,6 +427,7 @@ export type PetFoodListingWhereInput = {
   tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetFoodListing"> | boolean
+  rejectionReason?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   storeName?: Prisma.StringFilter<"PetFoodListing"> | string
   createdById?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PetFoodListing"> | Date | string
@@ -456,6 +464,7 @@ export type PetFoodListingOrderByWithRelationInput = {
   tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -495,6 +504,7 @@ export type PetFoodListingWhereUniqueInput = Prisma.AtLeast<{
   tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetFoodListing"> | boolean
+  rejectionReason?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   storeName?: Prisma.StringFilter<"PetFoodListing"> | string
   createdById?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PetFoodListing"> | Date | string
@@ -531,6 +541,7 @@ export type PetFoodListingOrderByWithAggregationInput = {
   tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -573,6 +584,7 @@ export type PetFoodListingScalarWhereWithAggregatesInput = {
   tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringWithAggregatesFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolWithAggregatesFilter<"PetFoodListing"> | boolean
+  rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"PetFoodListing"> | string | null
   storeName?: Prisma.StringWithAggregatesFilter<"PetFoodListing"> | string
   createdById?: Prisma.StringNullableWithAggregatesFilter<"PetFoodListing"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PetFoodListing"> | Date | string
@@ -606,6 +618,7 @@ export type PetFoodListingCreateInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -641,6 +654,7 @@ export type PetFoodListingUncheckedCreateInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -674,6 +688,7 @@ export type PetFoodListingUpdateInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -709,6 +724,7 @@ export type PetFoodListingUncheckedUpdateInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -743,6 +759,7 @@ export type PetFoodListingCreateManyInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -776,6 +793,7 @@ export type PetFoodListingUpdateManyMutationInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -809,6 +827,7 @@ export type PetFoodListingUncheckedUpdateManyInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -843,6 +862,7 @@ export type PetFoodListingCountOrderByAggregateInput = {
   tags?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -881,6 +901,7 @@ export type PetFoodListingMaxOrderByAggregateInput = {
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -911,6 +932,7 @@ export type PetFoodListingMinOrderByAggregateInput = {
   coverImage?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   storeName?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1085,6 +1107,7 @@ export type PetFoodListingCreateWithoutTargetSpeciesInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1118,6 +1141,7 @@ export type PetFoodListingUncheckedCreateWithoutTargetSpeciesInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -1181,6 +1205,7 @@ export type PetFoodListingScalarWhereInput = {
   tags?: Prisma.StringNullableListFilter<"PetFoodListing">
   description?: Prisma.StringFilter<"PetFoodListing"> | string
   isFeatured?: Prisma.BoolFilter<"PetFoodListing"> | boolean
+  rejectionReason?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   storeName?: Prisma.StringFilter<"PetFoodListing"> | string
   createdById?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PetFoodListing"> | Date | string
@@ -1214,6 +1239,7 @@ export type PetFoodListingCreateWithoutCreatedByInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1248,6 +1274,7 @@ export type PetFoodListingUncheckedCreateWithoutCreatedByInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1306,6 +1333,7 @@ export type PetFoodListingCreateManyTargetSpeciesInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdById?: string | null
   createdAt?: Date | string
@@ -1339,6 +1367,7 @@ export type PetFoodListingUpdateWithoutTargetSpeciesInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1372,6 +1401,7 @@ export type PetFoodListingUncheckedUpdateWithoutTargetSpeciesInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1405,6 +1435,7 @@ export type PetFoodListingUncheckedUpdateManyWithoutTargetSpeciesInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1439,6 +1470,7 @@ export type PetFoodListingCreateManyCreatedByInput = {
   tags?: Prisma.PetFoodListingCreatetagsInput | string[]
   description: string
   isFeatured?: boolean
+  rejectionReason?: string | null
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1471,6 +1503,7 @@ export type PetFoodListingUpdateWithoutCreatedByInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1505,6 +1538,7 @@ export type PetFoodListingUncheckedUpdateWithoutCreatedByInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1538,6 +1572,7 @@ export type PetFoodListingUncheckedUpdateManyWithoutCreatedByInput = {
   tags?: Prisma.PetFoodListingUpdatetagsInput | string[]
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1573,6 +1608,7 @@ export type PetFoodListingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -1609,6 +1645,7 @@ export type PetFoodListingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -1645,6 +1682,7 @@ export type PetFoodListingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -1681,13 +1719,14 @@ export type PetFoodListingSelectScalar = {
   tags?: boolean
   description?: boolean
   isFeatured?: boolean
+  rejectionReason?: boolean
   storeName?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PetFoodListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "brand" | "foodType" | "lifeStage" | "netWeight" | "weightUnit" | "targetSpeciesId" | "ingredients" | "guaranteedAnalysis" | "expiryDate" | "isOrganic" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petFoodListing"]>
+export type PetFoodListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "brand" | "foodType" | "lifeStage" | "netWeight" | "weightUnit" | "targetSpeciesId" | "ingredients" | "guaranteedAnalysis" | "expiryDate" | "isOrganic" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "tags" | "description" | "isFeatured" | "rejectionReason" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petFoodListing"]>
 export type PetFoodListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   targetSpecies?: boolean | Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
@@ -1735,6 +1774,7 @@ export type $PetFoodListingPayload<ExtArgs extends runtime.Types.Extensions.Inte
     tags: string[]
     description: string
     isFeatured: boolean
+    rejectionReason: string | null
     storeName: string
     createdById: string | null
     createdAt: Date
@@ -2191,6 +2231,7 @@ export interface PetFoodListingFieldRefs {
   readonly tags: Prisma.FieldRef<"PetFoodListing", 'String[]'>
   readonly description: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly isFeatured: Prisma.FieldRef<"PetFoodListing", 'Boolean'>
+  readonly rejectionReason: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly storeName: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly createdById: Prisma.FieldRef<"PetFoodListing", 'String'>
   readonly createdAt: Prisma.FieldRef<"PetFoodListing", 'DateTime'>

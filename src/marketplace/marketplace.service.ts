@@ -106,23 +106,91 @@ export class MarketplaceService {
     };
   }
 
-  async updateStatus(type: string, id: string, status: ListingStatus) {
+  async updateStatus(
+    type: string,
+    id: string,
+    status: ListingStatus,
+    rejectionReason?: string,
+  ) {
+    const data: { status: ListingStatus; rejectionReason?: string | null } = {
+      status,
+    };
+    if (status === ListingStatus.REJECTED) {
+      data.rejectionReason = rejectionReason?.trim() || null;
+    } else if (
+      status === ListingStatus.ACTIVE ||
+      status === ListingStatus.RESUBMITTED
+    ) {
+      data.rejectionReason = null;
+    }
+
     switch (type.toLowerCase()) {
       case 'pets':
       case 'live-pets':
-        return this.prisma.livePetListing.update({ where: { id }, data: { status } });
+        return this.prisma.livePetListing.update({ where: { id }, data });
       case 'food':
       case 'pet-food':
-        return this.prisma.petFoodListing.update({ where: { id }, data: { status } });
+        return this.prisma.petFoodListing.update({ where: { id }, data });
       case 'accessories':
-        return this.prisma.petAccessoryListing.update({ where: { id }, data: { status } });
+        return this.prisma.petAccessoryListing.update({ where: { id }, data });
       case 'books':
-        return this.prisma.petBookListing.update({ where: { id }, data: { status } });
+        return this.prisma.petBookListing.update({ where: { id }, data });
       case 'medicine':
-        return this.prisma.petMedicineListing.update({ where: { id }, data: { status } });
+        return this.prisma.petMedicineListing.update({ where: { id }, data });
       default:
         throw new BadRequestException(`Unknown marketplace domain: ${type}`);
     }
+  }
+
+  async getAdminListingById(type: string, id: string) {
+    let item: any = null;
+    let domain = type.toUpperCase();
+
+    switch (type.toLowerCase()) {
+      case 'pets':
+      case 'live-pets':
+      case 'live_pet':
+        domain = 'LIVE_PET';
+        item = await this.prisma.livePetListing.findUnique({
+          where: { id },
+          include: { species: true, breed: true },
+        });
+        break;
+      case 'food':
+      case 'pet-food':
+      case 'pet_food':
+        domain = 'PET_FOOD';
+        item = await this.prisma.petFoodListing.findUnique({
+          where: { id },
+          include: { targetSpecies: true },
+        });
+        break;
+      case 'accessories':
+      case 'accessory':
+        domain = 'ACCESSORY';
+        item = await this.prisma.petAccessoryListing.findUnique({
+          where: { id },
+          include: { targetSpecies: true },
+        });
+        break;
+      case 'books':
+      case 'book':
+        domain = 'BOOK';
+        item = await this.prisma.petBookListing.findUnique({ where: { id } });
+        break;
+      case 'medicine':
+        domain = 'MEDICINE';
+        item = await this.prisma.petMedicineListing.findUnique({ where: { id } });
+        break;
+      default:
+        throw new BadRequestException(`Unknown marketplace domain: ${type}`);
+    }
+
+    if (!item) {
+      throw new NotFoundException('Listing not found');
+    }
+
+    return { ...item, domain };
   }
 
   async getListingStats() {
@@ -148,10 +216,19 @@ export class MarketplaceService {
     const safeLimit = Math.min(100, Math.max(1, Number(params.limit) || 10));
     const domain = (params.domain || 'ALL').toUpperCase();
     const search = params.search?.trim();
-    const status = params.status?.trim().toUpperCase();
+    const statuses = params.status
+      ? params.status
+          .split(',')
+          .map((s) => s.trim().toUpperCase())
+          .filter(Boolean)
+      : [];
 
     const searchFilter = {
-      ...(status ? { status: status as any } : {}),
+      ...(statuses.length === 1
+        ? { status: statuses[0] as any }
+        : statuses.length > 1
+        ? { status: { in: statuses as any } }
+        : {}),
       ...(search
         ? {
             OR: [

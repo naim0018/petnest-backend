@@ -32,6 +32,7 @@ export type GuideType = (typeof GuideType)[keyof typeof GuideType]
 export const ListingStatus = {
   DRAFT: 'DRAFT',
   PENDING_REVIEW: 'PENDING_REVIEW',
+  RESUBMITTED: 'RESUBMITTED',
   ACTIVE: 'ACTIVE',
   REJECTED: 'REJECTED',
   SOLD_OUT: 'SOLD_OUT',

@@ -5,8 +5,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from 'prisma/generated/prisma/client';
+import { Prisma, ListingStatus } from 'prisma/generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { ResubmitListingDto } from './dto/status-update.dto';
 import {
   AdminCreateStoreDto,
   AdminReviewPendingChangesDto,
@@ -37,6 +38,145 @@ export class StoresService {
   async getMyStore(userId: string) {
     return this.prisma.store.findUnique({
       where: { userId },
+    });
+  }
+
+  async getMyStoreOverview(userId: string) {
+    const store = await this.prisma.store.findUnique({
+      where: { userId },
+    });
+    if (!store || store.status !== 'APPROVED') {
+      return null;
+    }
+
+    const commonSelect = {
+      id: true,
+      title: true,
+      description: true,
+      price: true,
+      salePrice: true,
+      status: true,
+      rejectionReason: true,
+      thumbnailImage: true,
+      createdAt: true,
+    };
+
+    const [
+      livePets,
+      petFood,
+      accessories,
+      books,
+      medicine,
+      allOrders,
+    ] = await Promise.all([
+      this.prisma.livePetListing.findMany({
+        where: { createdById: userId },
+        select: commonSelect,
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.petFoodListing.findMany({
+        where: { createdById: userId },
+        select: commonSelect,
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.petAccessoryListing.findMany({
+        where: { createdById: userId },
+        select: commonSelect,
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.petBookListing.findMany({
+        where: { createdById: userId },
+        select: commonSelect,
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.petMedicineListing.findMany({
+        where: { createdById: userId },
+        select: commonSelect,
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.storeOrder.findMany({
+        where: { storeId: store.id },
+        orderBy: { createdAt: 'desc' },
+      }),
+    ]);
+
+    const listings = [
+      ...livePets.map((i) => ({ ...i, domain: 'LIVE_PET' })),
+      ...petFood.map((i) => ({ ...i, domain: 'PET_FOOD' })),
+      ...accessories.map((i) => ({ ...i, domain: 'ACCESSORY' })),
+      ...books.map((i) => ({ ...i, domain: 'BOOK' })),
+      ...medicine.map((i) => ({ ...i, domain: 'MEDICINE' })),
+    ].sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
+
+    const activeListings = listings.filter((i) => i.status === 'ACTIVE').length;
+    const pendingReview = listings.filter(
+      (i) => i.status === 'PENDING_REVIEW' || i.status === 'RESUBMITTED',
+    ).length;
+    const totalRevenue = allOrders
+      .filter((o) => o.status !== 'CANCELLED')
+      .reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+
+    return {
+      store,
+      stats: {
+        activeListings,
+        pendingReview,
+        totalListings: listings.length,
+        totalOrders: allOrders.length,
+        totalRevenue,
+      },
+      listings,
+      recentOrders: allOrders.slice(0, 10),
+    };
+  }
+
+  async resubmitListing(
+    userId: string,
+    type: string,
+    id: string,
+    dto: ResubmitListingDto,
+  ) {
+    const delegateMap: Record<string, any> = {
+      pets: this.prisma.livePetListing,
+      'live-pets': this.prisma.livePetListing,
+      live_pet: this.prisma.livePetListing,
+      food: this.prisma.petFoodListing,
+      'pet-food': this.prisma.petFoodListing,
+      pet_food: this.prisma.petFoodListing,
+      accessories: this.prisma.petAccessoryListing,
+      accessory: this.prisma.petAccessoryListing,
+      books: this.prisma.petBookListing,
+      book: this.prisma.petBookListing,
+      medicine: this.prisma.petMedicineListing,
+    };
+
+    const delegate = delegateMap[type.toLowerCase()];
+    if (!delegate) {
+      throw new BadRequestException(`Unknown marketplace domain: ${type}`);
+    }
+
+    const existing = await delegate.findUnique({ where: { id } });
+    if (!existing || existing.createdById !== userId) {
+      throw new NotFoundException('Listing not found for your store');
+    }
+    if (existing.status !== ListingStatus.REJECTED) {
+      throw new BadRequestException('Only rejected listings can be resubmitted');
+    }
+
+    return delegate.update({
+      where: { id },
+      data: {
+        ...(dto.title?.trim() ? { title: dto.title.trim() } : {}),
+        ...(dto.price !== undefined ? { price: dto.price } : {}),
+        ...(dto.description?.trim()
+          ? { description: dto.description.trim() }
+          : {}),
+        status: ListingStatus.RESUBMITTED,
+        rejectionReason: null,
+      },
     });
   }
 

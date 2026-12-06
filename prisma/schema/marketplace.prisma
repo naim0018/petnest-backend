@@ -1,6 +1,7 @@
 enum ListingStatus {
   DRAFT
   PENDING_REVIEW
+  RESUBMITTED
   ACTIVE
   REJECTED
   SOLD_OUT
@@ -123,6 +124,7 @@ model LivePetListing {
   tags                 String[]          @default([])
   description          String                   @db.Text
   isFeatured           Boolean                  @default(false)
+  rejectionReason      String?
 
   storeName            String                   @default("PetNest Official Direct")
   createdById          String?
@@ -172,6 +174,7 @@ model PetFoodListing {
   tags                 String[]          @default([])
   description          String            @db.Text
   isFeatured           Boolean           @default(false)
+  rejectionReason      String?
 
   storeName            String            @default("PetNest Official Direct")
   createdById          String?
@@ -218,6 +221,7 @@ model PetAccessoryListing {
   tags                 String[]          @default([])
   description          String            @db.Text
   isFeatured           Boolean           @default(false)
+  rejectionReason      String?
 
   storeName            String            @default("PetNest Official Direct")
   createdById          String?
@@ -264,6 +268,7 @@ model PetBookListing {
   tags                 String[]          @default([])
   description          String            @db.Text
   isFeatured           Boolean           @default(false)
+  rejectionReason      String?
 
   storeName            String            @default("PetNest Official Direct")
   createdById          String?
@@ -310,6 +315,7 @@ model PetMedicineListing {
   tags                 String[]          @default([])
   description          String             @db.Text
   isFeatured           Boolean            @default(false)
+  rejectionReason      String?
 
   storeName            String            @default("PetNest Official Direct")
   createdById          String?

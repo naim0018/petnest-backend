@@ -12,6 +12,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Roles } from 'src/common/decorators/roles.decoretors';
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard';
 import { RoleGuard } from 'src/common/guards/role.guard';
+import { ResubmitListingDto } from './dto/status-update.dto';
 import {
   AdminCreateStoreDto,
   AdminReviewPendingChangesDto,
@@ -36,6 +37,12 @@ export class StoresController {
     return this.service.getMyStore(req.user.userId);
   }
 
+  @Get('me/overview')
+  @ApiOperation({ summary: 'Get authenticated user store overview stats, listings, and recent orders' })
+  getMyStoreOverview(@Req() req: any) {
+    return this.service.getMyStoreOverview(req.user.userId);
+  }
+
   @Post()
   @ApiOperation({ summary: 'Create a new store application' })
   createStore(@Req() req: any, @Body() dto: CreateStoreDto) {
@@ -52,6 +59,17 @@ export class StoresController {
   @ApiOperation({ summary: 'Seller: Submit store edits for admin verification before going live' })
   submitStoreChanges(@Req() req: any, @Body() dto: CreateStoreDto) {
     return this.service.submitStoreChanges(req.user.userId, dto);
+  }
+
+  @Patch('me/listings/:type/:id/resubmit')
+  @ApiOperation({ summary: 'Seller: Edit and resubmit a rejected listing for admin review' })
+  resubmitListing(
+    @Req() req: any,
+    @Param('type') type: string,
+    @Param('id') id: string,
+    @Body() dto: ResubmitListingDto,
+  ) {
+    return this.service.resubmitListing(req.user.userId, type, id, dto);
   }
 
   @Get('me/orders')
