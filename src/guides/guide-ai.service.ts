@@ -7,6 +7,7 @@ import {
 import type { AuthenticatedUser } from 'src/common/guards/jwt-auth.guard';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { SettingsService } from 'src/settings/settings.service';
+import { MediaService } from 'src/media/media.service';
 import { GenerateGuideAiDto } from './dto/generate-guide-ai.dto';
 import { GuideFaqsService } from './guide-faqs.service';
 import { GuidesService } from './guides.service';
@@ -46,6 +47,15 @@ interface GeminiGuideResponse {
   heroImagePrompt?: string;
   sections: GeneratedSection[];
   faqs: GeneratedFaq[];
+  bn?: {
+    title: string;
+    summary: string;
+    keyTakeaways?: string[];
+    sections: {
+      heading: string;
+      bodyHtml: string;
+    }[];
+  };
 }
 
 const GEMINI_MODELS = [
@@ -129,8 +139,29 @@ const GEMINI_RESPONSE_SCHEMA = {
         required: ['question', 'answer'],
       },
     },
+    bn: {
+      type: 'OBJECT',
+      description: 'Natural idiomatic Bangla translation of the entire guide',
+      properties: {
+        title: { type: 'STRING' },
+        summary: { type: 'STRING' },
+        keyTakeaways: { type: 'ARRAY', items: { type: 'STRING' } },
+        sections: {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: {
+              heading: { type: 'STRING' },
+              bodyHtml: { type: 'STRING' },
+            },
+            required: ['heading', 'bodyHtml'],
+          },
+        },
+      },
+      required: ['title', 'summary', 'sections'],
+    },
   },
-  required: ['title', 'summary', 'readTime', 'sections', 'faqs'],
+  required: ['title', 'summary', 'readTime', 'sections', 'faqs', 'bn'],
 };
 
 @Injectable()
@@ -142,7 +173,39 @@ export class GuideAiService {
     private readonly guidesService: GuidesService,
     private readonly faqsService: GuideFaqsService,
     private readonly settingsService: SettingsService,
+    private readonly mediaService: MediaService,
   ) {}
+
+  private async generateAndUploadImage(
+    prompt: string,
+    apiKey: string,
+    userId: string,
+    fallbackText: string,
+  ): Promise<string> {
+    const fallbackUrl = `https://placehold.co/1200x630/FFF5F5/FF6B6B?text=${encodeURIComponent(
+      fallbackText.slice(0, 36),
+    )}`;
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instances: [{ prompt }],
+          parameters: { sampleCount: 1, aspectRatio: '16:9', outputMimeType: 'image/jpeg' },
+        }),
+      });
+      if (!res.ok) return fallbackUrl;
+      const data = await res.json();
+      const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+      if (!b64) return fallbackUrl;
+      const buffer = Buffer.from(b64, 'base64');
+      const uploaded = await this.mediaService.uploadImageBuffer(buffer, userId, 'guides', prompt);
+      return uploaded?.url || fallbackUrl;
+    } catch {
+      return fallbackUrl;
+    }
+  }
 
   async generate(
     dto: GenerateGuideAiDto,
@@ -272,21 +335,44 @@ Include:
       );
     }
 
-    // Assemble rich article content with headings, paragraphs, and visual figure placeholders
-    const sectionBlocks = generated.sections.map((section) => {
+    // Generate real 16:9 images via Imagen 3 and upload to Cloudflare R2
+    const [heroCoverPlaceholder, ...sectionImageUrls] = await Promise.all([
+      this.generateAndUploadImage(
+        generated.heroImagePrompt || generated.title,
+        apiKey,
+        requester.userId,
+        generated.title,
+      ),
+      ...generated.sections.map((section) =>
+        this.generateAndUploadImage(
+          section.imagePrompt || section.heading,
+          apiKey,
+          requester.userId,
+          section.heading,
+        ),
+      ),
+    ]);
+
+    // Assemble rich article content with headings, paragraphs, and generated R2 images
+    const sectionBlocks = generated.sections.map((section, idx) => {
       const heading = section.heading.replace(/^#+\s*/, '').trim();
       const safePrompt = (section.imagePrompt || '').replace(/"/g, '&quot;');
-      const placeholderUrl = `https://placehold.co/1200x630/FFF5F5/FF6B6B?text=${encodeURIComponent(
-        heading.slice(0, 36),
-      )}`;
+      const imgUrl = sectionImageUrls[idx];
 
-      return `<h2>${heading}</h2>\n${section.bodyHtml}\n\n<figure class="my-6 rounded-xl overflow-hidden border border-border-peach bg-surface-muted/30 shadow-xs">\n  <img src="${placeholderUrl}" alt="${safePrompt}" class="w-full h-64 object-cover" />\n  <figcaption class="p-2.5 text-center text-xs font-medium text-ink-muted bg-card border-t border-border-peach">📷 Visual Reference: ${section.imagePrompt}</figcaption>\n</figure>`;
+      return `<h2>${heading}</h2>\n${section.bodyHtml}\n\n<figure class="my-6 rounded-xl overflow-hidden border border-border-peach bg-surface-muted/30 shadow-xs">\n  <img src="${imgUrl}" alt="${safePrompt}" class="w-full h-64 object-cover" />\n  <figcaption class="p-2.5 text-center text-xs font-medium text-ink-muted bg-card border-t border-border-peach">📷 Visual Reference: ${section.imagePrompt}</figcaption>\n</figure>`;
     });
 
     const assembledContent = sectionBlocks.join('\n\n');
-    const heroCoverPlaceholder = `https://placehold.co/1200x630/FFF5F5/FF6B6B?text=${encodeURIComponent(
-      generated.title.slice(0, 36),
-    )}`;
+
+    const assembledBnContent = generated.bn?.sections
+      ? generated.bn.sections
+          .map((sec, idx) => {
+            const heading = (sec.heading || '').replace(/^#+\s*/, '').trim();
+            const imgUrl = sectionImageUrls[idx] || heroCoverPlaceholder;
+            return `<h2>${heading}</h2>\n${sec.bodyHtml}\n\n<figure class="my-6 rounded-xl overflow-hidden border border-border-peach bg-surface-muted/30 shadow-xs">\n  <img src="${imgUrl}" alt="${heading}" class="w-full h-64 object-cover" />\n</figure>`;
+          })
+          .join('\n\n')
+      : '';
 
     let savedGuideId: string | null = null;
     let savedGuideSlug: string | null = null;
@@ -305,6 +391,16 @@ Include:
             tags: generated.tags ?? [],
             categoryId: dto.categoryId,
             speciesId: dto.speciesId,
+            translations: generated.bn
+              ? {
+                  bn: {
+                    title: generated.bn.title,
+                    excerpt: generated.bn.summary,
+                    content: assembledBnContent,
+                    keyTakeaways: generated.bn.keyTakeaways ?? [],
+                  },
+                }
+              : undefined,
             status: 'DRAFT',
           },
           requester,

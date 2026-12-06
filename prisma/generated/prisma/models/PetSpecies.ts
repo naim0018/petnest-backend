@@ -504,10 +504,12 @@ export type PetSpeciesCreateNestedOneWithoutPetFoodsInput = {
   connect?: Prisma.PetSpeciesWhereUniqueInput
 }
 
-export type PetSpeciesUpdateOneRequiredWithoutPetFoodsNestedInput = {
+export type PetSpeciesUpdateOneWithoutPetFoodsNestedInput = {
   create?: Prisma.XOR<Prisma.PetSpeciesCreateWithoutPetFoodsInput, Prisma.PetSpeciesUncheckedCreateWithoutPetFoodsInput>
   connectOrCreate?: Prisma.PetSpeciesCreateOrConnectWithoutPetFoodsInput
   upsert?: Prisma.PetSpeciesUpsertWithoutPetFoodsInput
+  disconnect?: Prisma.PetSpeciesWhereInput | boolean
+  delete?: Prisma.PetSpeciesWhereInput | boolean
   connect?: Prisma.PetSpeciesWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PetSpeciesUpdateToOneWithWhereWithoutPetFoodsInput, Prisma.PetSpeciesUpdateWithoutPetFoodsInput>, Prisma.PetSpeciesUncheckedUpdateWithoutPetFoodsInput>
 }

@@ -38,6 +38,7 @@ export interface VisitorAnalyticsResponse {
   stats: {
     totalVisitors: number;
     activeVisitors24h: number;
+    liveVisitors: number;
     totalPageViews: number;
     avgVisitsPerUser: number;
     registeredLinkedCount: number;
@@ -151,13 +152,23 @@ function parseDeviceInfo(deviceInfo: any): { browser: string; os: string; device
 export class AnalyticsService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async getLiveVisitorCount(): Promise<{ liveVisitors: number }> {
+    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+    const liveVisitors = await this.prisma.visitor.count({
+      where: { lastSeenAt: { gte: fiveMinutesAgo } },
+    });
+    return { liveVisitors };
+  }
+
   async getVisitorAnalytics(): Promise<VisitorAnalyticsResponse> {
     const now = new Date();
     const last24h = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    const last5m = new Date(now.getTime() - 5 * 60 * 1000);
 
     const [
       totalVisitors,
       activeVisitors24h,
+      liveVisitors,
       totalPageViews,
       aggregateVisits,
       registeredCount,
@@ -167,6 +178,7 @@ export class AnalyticsService {
     ] = await Promise.all([
       this.prisma.visitor.count(),
       this.prisma.visitor.count({ where: { lastSeenAt: { gte: last24h } } }),
+      this.prisma.visitor.count({ where: { lastSeenAt: { gte: last5m } } }),
       this.prisma.pageView.count(),
       this.prisma.visitor.aggregate({ _sum: { totalVisits: true } }),
       this.prisma.visitor.count({ where: { userId: { not: null } } }),
@@ -286,6 +298,7 @@ export class AnalyticsService {
       stats: {
         totalVisitors,
         activeVisitors24h,
+        liveVisitors,
         totalPageViews,
         avgVisitsPerUser: avgVisits,
         registeredLinkedCount: registeredCount,

@@ -156,8 +156,8 @@ model PetFoodListing {
   netWeight            Decimal           @db.Decimal(8, 2)
   weightUnit           WeightUnit        @default(KG)
 
-  targetSpeciesId      String
-  targetSpecies        PetSpecies        @relation(fields: [targetSpeciesId], references: [id])
+  targetSpeciesId      String?
+  targetSpecies        PetSpecies?       @relation(fields: [targetSpeciesId], references: [id])
 
   ingredients          String?           @db.Text
   guaranteedAnalysis   Json?             // { protein: "14%", fat: "6%", fiber: "4%" }

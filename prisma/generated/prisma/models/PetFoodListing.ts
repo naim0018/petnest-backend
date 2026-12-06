@@ -350,7 +350,7 @@ export type PetFoodListingGroupByOutputType = {
   lifeStage: $Enums.FoodLifeStage
   netWeight: runtime.Decimal
   weightUnit: $Enums.WeightUnit
-  targetSpeciesId: string
+  targetSpeciesId: string | null
   ingredients: string | null
   guaranteedAnalysis: runtime.JsonValue | null
   expiryDate: Date | null
@@ -407,7 +407,7 @@ export type PetFoodListingWhereInput = {
   lifeStage?: Prisma.EnumFoodLifeStageFilter<"PetFoodListing"> | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalFilter<"PetFoodListing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitFilter<"PetFoodListing"> | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringFilter<"PetFoodListing"> | string
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   ingredients?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   guaranteedAnalysis?: Prisma.JsonNullableFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableFilter<"PetFoodListing"> | Date | string | null
@@ -424,7 +424,7 @@ export type PetFoodListingWhereInput = {
   createdById?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PetFoodListing"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PetFoodListing"> | Date | string
-  targetSpecies?: Prisma.XOR<Prisma.PetSpeciesScalarRelationFilter, Prisma.PetSpeciesWhereInput>
+  targetSpecies?: Prisma.XOR<Prisma.PetSpeciesNullableScalarRelationFilter, Prisma.PetSpeciesWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
@@ -443,7 +443,7 @@ export type PetFoodListingOrderByWithRelationInput = {
   lifeStage?: Prisma.SortOrder
   netWeight?: Prisma.SortOrder
   weightUnit?: Prisma.SortOrder
-  targetSpeciesId?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
   ingredients?: Prisma.SortOrderInput | Prisma.SortOrder
   guaranteedAnalysis?: Prisma.SortOrderInput | Prisma.SortOrder
   expiryDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -482,7 +482,7 @@ export type PetFoodListingWhereUniqueInput = Prisma.AtLeast<{
   lifeStage?: Prisma.EnumFoodLifeStageFilter<"PetFoodListing"> | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalFilter<"PetFoodListing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitFilter<"PetFoodListing"> | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringFilter<"PetFoodListing"> | string
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   ingredients?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   guaranteedAnalysis?: Prisma.JsonNullableFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableFilter<"PetFoodListing"> | Date | string | null
@@ -499,7 +499,7 @@ export type PetFoodListingWhereUniqueInput = Prisma.AtLeast<{
   createdById?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PetFoodListing"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PetFoodListing"> | Date | string
-  targetSpecies?: Prisma.XOR<Prisma.PetSpeciesScalarRelationFilter, Prisma.PetSpeciesWhereInput>
+  targetSpecies?: Prisma.XOR<Prisma.PetSpeciesNullableScalarRelationFilter, Prisma.PetSpeciesWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "slug">
 
@@ -518,7 +518,7 @@ export type PetFoodListingOrderByWithAggregationInput = {
   lifeStage?: Prisma.SortOrder
   netWeight?: Prisma.SortOrder
   weightUnit?: Prisma.SortOrder
-  targetSpeciesId?: Prisma.SortOrder
+  targetSpeciesId?: Prisma.SortOrderInput | Prisma.SortOrder
   ingredients?: Prisma.SortOrderInput | Prisma.SortOrder
   guaranteedAnalysis?: Prisma.SortOrderInput | Prisma.SortOrder
   expiryDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -560,7 +560,7 @@ export type PetFoodListingScalarWhereWithAggregatesInput = {
   lifeStage?: Prisma.EnumFoodLifeStageWithAggregatesFilter<"PetFoodListing"> | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalWithAggregatesFilter<"PetFoodListing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitWithAggregatesFilter<"PetFoodListing"> | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringWithAggregatesFilter<"PetFoodListing"> | string
+  targetSpeciesId?: Prisma.StringNullableWithAggregatesFilter<"PetFoodListing"> | string | null
   ingredients?: Prisma.StringNullableWithAggregatesFilter<"PetFoodListing"> | string | null
   guaranteedAnalysis?: Prisma.JsonNullableWithAggregatesFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableWithAggregatesFilter<"PetFoodListing"> | Date | string | null
@@ -609,7 +609,7 @@ export type PetFoodListingCreateInput = {
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  targetSpecies: Prisma.PetSpeciesCreateNestedOneWithoutPetFoodsInput
+  targetSpecies?: Prisma.PetSpeciesCreateNestedOneWithoutPetFoodsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedPetFoodsInput
 }
 
@@ -628,7 +628,7 @@ export type PetFoodListingUncheckedCreateInput = {
   lifeStage?: $Enums.FoodLifeStage
   netWeight: runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: $Enums.WeightUnit
-  targetSpeciesId: string
+  targetSpeciesId?: string | null
   ingredients?: string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
@@ -677,7 +677,7 @@ export type PetFoodListingUpdateInput = {
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  targetSpecies?: Prisma.PetSpeciesUpdateOneRequiredWithoutPetFoodsNestedInput
+  targetSpecies?: Prisma.PetSpeciesUpdateOneWithoutPetFoodsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedPetFoodsNestedInput
 }
 
@@ -696,7 +696,7 @@ export type PetFoodListingUncheckedUpdateInput = {
   lifeStage?: Prisma.EnumFoodLifeStageFieldUpdateOperationsInput | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingredients?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -730,7 +730,7 @@ export type PetFoodListingCreateManyInput = {
   lifeStage?: $Enums.FoodLifeStage
   netWeight: runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: $Enums.WeightUnit
-  targetSpeciesId: string
+  targetSpeciesId?: string | null
   ingredients?: string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
@@ -796,7 +796,7 @@ export type PetFoodListingUncheckedUpdateManyInput = {
   lifeStage?: Prisma.EnumFoodLifeStageFieldUpdateOperationsInput | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingredients?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1168,7 +1168,7 @@ export type PetFoodListingScalarWhereInput = {
   lifeStage?: Prisma.EnumFoodLifeStageFilter<"PetFoodListing"> | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalFilter<"PetFoodListing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitFilter<"PetFoodListing"> | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringFilter<"PetFoodListing"> | string
+  targetSpeciesId?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   ingredients?: Prisma.StringNullableFilter<"PetFoodListing"> | string | null
   guaranteedAnalysis?: Prisma.JsonNullableFilter<"PetFoodListing">
   expiryDate?: Prisma.DateTimeNullableFilter<"PetFoodListing"> | Date | string | null
@@ -1217,7 +1217,7 @@ export type PetFoodListingCreateWithoutCreatedByInput = {
   storeName?: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  targetSpecies: Prisma.PetSpeciesCreateNestedOneWithoutPetFoodsInput
+  targetSpecies?: Prisma.PetSpeciesCreateNestedOneWithoutPetFoodsInput
 }
 
 export type PetFoodListingUncheckedCreateWithoutCreatedByInput = {
@@ -1235,7 +1235,7 @@ export type PetFoodListingUncheckedCreateWithoutCreatedByInput = {
   lifeStage?: $Enums.FoodLifeStage
   netWeight: runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: $Enums.WeightUnit
-  targetSpeciesId: string
+  targetSpeciesId?: string | null
   ingredients?: string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
@@ -1426,7 +1426,7 @@ export type PetFoodListingCreateManyCreatedByInput = {
   lifeStage?: $Enums.FoodLifeStage
   netWeight: runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: $Enums.WeightUnit
-  targetSpeciesId: string
+  targetSpeciesId?: string | null
   ingredients?: string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Date | string | null
@@ -1474,7 +1474,7 @@ export type PetFoodListingUpdateWithoutCreatedByInput = {
   storeName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  targetSpecies?: Prisma.PetSpeciesUpdateOneRequiredWithoutPetFoodsNestedInput
+  targetSpecies?: Prisma.PetSpeciesUpdateOneWithoutPetFoodsNestedInput
 }
 
 export type PetFoodListingUncheckedUpdateWithoutCreatedByInput = {
@@ -1492,7 +1492,7 @@ export type PetFoodListingUncheckedUpdateWithoutCreatedByInput = {
   lifeStage?: Prisma.EnumFoodLifeStageFieldUpdateOperationsInput | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingredients?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1525,7 +1525,7 @@ export type PetFoodListingUncheckedUpdateManyWithoutCreatedByInput = {
   lifeStage?: Prisma.EnumFoodLifeStageFieldUpdateOperationsInput | $Enums.FoodLifeStage
   netWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
-  targetSpeciesId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetSpeciesId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingredients?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guaranteedAnalysis?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1577,7 +1577,7 @@ export type PetFoodListingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  targetSpecies?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
+  targetSpecies?: boolean | Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["petFoodListing"]>
 
@@ -1613,7 +1613,7 @@ export type PetFoodListingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  targetSpecies?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
+  targetSpecies?: boolean | Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["petFoodListing"]>
 
@@ -1649,7 +1649,7 @@ export type PetFoodListingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  targetSpecies?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
+  targetSpecies?: boolean | Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["petFoodListing"]>
 
@@ -1689,22 +1689,22 @@ export type PetFoodListingSelectScalar = {
 
 export type PetFoodListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "status" | "price" | "salePrice" | "buyingPrice" | "stockQuantity" | "sku" | "brand" | "foodType" | "lifeStage" | "netWeight" | "weightUnit" | "targetSpeciesId" | "ingredients" | "guaranteedAnalysis" | "expiryDate" | "isOrganic" | "targetBreedId" | "thumbnailImage" | "coverImage" | "galleryImages" | "videoUrls" | "tags" | "description" | "isFeatured" | "storeName" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["petFoodListing"]>
 export type PetFoodListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  targetSpecies?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
+  targetSpecies?: boolean | Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
 }
 export type PetFoodListingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  targetSpecies?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
+  targetSpecies?: boolean | Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
 }
 export type PetFoodListingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  targetSpecies?: boolean | Prisma.PetSpeciesDefaultArgs<ExtArgs>
+  targetSpecies?: boolean | Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>
   createdBy?: boolean | Prisma.PetFoodListing$createdByArgs<ExtArgs>
 }
 
 export type $PetFoodListingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PetFoodListing"
   objects: {
-    targetSpecies: Prisma.$PetSpeciesPayload<ExtArgs>
+    targetSpecies: Prisma.$PetSpeciesPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1722,7 +1722,7 @@ export type $PetFoodListingPayload<ExtArgs extends runtime.Types.Extensions.Inte
     lifeStage: $Enums.FoodLifeStage
     netWeight: runtime.Decimal
     weightUnit: $Enums.WeightUnit
-    targetSpeciesId: string
+    targetSpeciesId: string | null
     ingredients: string | null
     guaranteedAnalysis: runtime.JsonValue | null
     expiryDate: Date | null
@@ -2133,7 +2133,7 @@ readonly fields: PetFoodListingFieldRefs;
  */
 export interface Prisma__PetFoodListingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  targetSpecies<T extends Prisma.PetSpeciesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PetSpeciesDefaultArgs<ExtArgs>>): Prisma.Prisma__PetSpeciesClient<runtime.Types.Result.GetResult<Prisma.$PetSpeciesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  targetSpecies<T extends Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PetFoodListing$targetSpeciesArgs<ExtArgs>>): Prisma.Prisma__PetSpeciesClient<runtime.Types.Result.GetResult<Prisma.$PetSpeciesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.PetFoodListing$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PetFoodListing$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2593,6 +2593,25 @@ export type PetFoodListingDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many PetFoodListings to delete.
    */
   limit?: number
+}
+
+/**
+ * PetFoodListing.targetSpecies
+ */
+export type PetFoodListing$targetSpeciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PetSpecies
+   */
+  select?: Prisma.PetSpeciesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PetSpecies
+   */
+  omit?: Prisma.PetSpeciesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PetSpeciesInclude<ExtArgs> | null
+  where?: Prisma.PetSpeciesWhereInput
 }
 
 /**

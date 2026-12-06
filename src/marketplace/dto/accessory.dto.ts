@@ -100,6 +100,17 @@ export class CreateAccessoryDto {
   @IsString({ each: true })
   videoUrls?: string[] = [];
 
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  tags?: string[] = [];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  targetBreedId?: string;
+
   @IsNotEmpty()
   @IsString()
   description: string;

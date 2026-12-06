@@ -135,6 +135,12 @@ export class CreateLivePetDto {
   @IsString({ each: true })
   videoUrls?: string[] = [];
 
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  tags?: string[] = [];
+
   @IsNotEmpty()
   @IsString()
   description: string;

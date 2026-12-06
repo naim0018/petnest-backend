@@ -75,9 +75,9 @@ export class CreatePetFoodDto {
   @IsEnum(WeightUnit)
   weightUnit?: WeightUnit = WeightUnit.KG;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  targetSpeciesId: string;
+  targetSpeciesId?: string;
 
   @IsOptional()
   @IsString()
@@ -111,6 +111,17 @@ export class CreatePetFoodDto {
   @IsArray()
   @IsString({ each: true })
   videoUrls?: string[] = [];
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  tags?: string[] = [];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  targetBreedId?: string;
 
   @IsNotEmpty()
   @IsString()
